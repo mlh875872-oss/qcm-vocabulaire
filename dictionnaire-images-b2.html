@@ -30,8 +30,18 @@
 .browse-modes button:focus-visible,.browse-group>summary:focus-visible,.browse-card>summary:focus-visible{outline:3px solid #227865;outline-offset:2px}
 @media(max-width:345px){.browse-grid{grid-template-columns:1fr}.browse-modes button{flex-basis:112px}}
 
+.flash-link{display:inline-flex;align-items:center;min-height:44px;margin:.55rem .7rem 0 0;padding:.4rem .7rem;background:var(--accent);color:white;border-radius:6px;font-weight:650;text-decoration:none}
+#flash-deck{display:block;width:100%;min-height:46px;margin:.35rem 0 .65rem;padding:.4rem .58rem;border:1px solid #8c7d6f;border-radius:6px;background:#fffdf9;color:var(--ink);font:inherit}
+#flash-deck:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.flash-card{border:1px solid var(--line);background:#fffdf9;border-radius:10px;padding:clamp(.65rem,3vw,1rem)}
+#flash-progress{font-weight:650;margin:0 0 .5rem;color:var(--dim);font-variant-numeric:tabular-nums}
+#flash-image{display:block;width:100%;height:auto;max-height:420px;max-height:min(420px,55svh);object-fit:contain;background:var(--raised);border-radius:6px;margin:0 0 .65rem}
+#flash-reveal{width:100%}.flash-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 0}.flash-actions button{flex:1 1 auto}
+#flash-word{font:600 clamp(1.6rem,5vw,2.25rem)/1.15 Georgia,serif;color:var(--accent);margin:0 0 .4rem;overflow-wrap:anywhere}
+#flash-example{border-left:3px solid #90a99d;padding-left:.65rem}.flash-card p{overflow-wrap:anywhere}
+
 </style></head><body><script src="./dictionnaire-b2-photos-01.js" defer></script><script src="./dictionnaire-b2-photos-02.js" defer></script><script src="./dictionnaire-b2-photos-03.js" defer></script><script src="./dictionnaire-b2-photos-04.js" defer></script><script src="./dictionnaire-b2-photos-05.js" defer></script><script src="./dictionnaire-b2-photos-06.js" defer></script><script src="./dictionnaire-b2-photos-07.js" defer></script><script src="./dictionnaire-b2-photos-08.js" defer></script><script src="./dictionnaire-b2-photos-09.js" defer></script><script src="./dictionnaire-b2-photos-10.js" defer></script><script src="./dictionnaire-b2-photos-11.js" defer></script><script src="./dictionnaire-b2-photos-12.js" defer></script><script src="./dictionnaire-b2-photos-13.js" defer></script><script src="./dictionnaire-b2-photos-14.js" defer></script><script src="./dictionnaire-b2-photos-15.js" defer></script><script src="./dictionnaire-b2-photos-16.js" defer></script><script src="./dictionnaire-b2-photos-17.js" defer></script><script src="./dictionnaire-b2-photos-18.js" defer></script><script src="./dictionnaire-b2-photos-19.js" defer></script><script src="./dictionnaire-b2-photos-20.js" defer></script><script src="./dictionnaire-b2-photos-21.js" defer></script><script src="./dictionnaire-b2-photos-22.js" defer></script><script src="./dictionnaire-b2-photos-23.js" defer></script><script src="./dictionnaire-b2-photos-24.js" defer></script><script src="./dictionnaire-b2-photos-25.js" defer></script><script src="./dictionnaire-liaisons-a1-b1.js" defer></script><script src="./dictionnaire-gestes-animes.js" defer></script><script src="./dictionnaire-photos-adverbes-adjectifs.js" defer></script><script src="./dictionnaire-photos-adverbes-adjectifs-02.js" defer></script><main>
-<header><p id="total-cards" class="eyebrow">155 repères</p><h1>Dictionnaire des images mentales</h1><p>Cherche un mot, retrouve son image et lance son geste animé. La photo reste en place.</p><a class="quick" href="#repertoire">Voir les images par catégorie ou niveau</a></header>
+<header><p id="total-cards" class="eyebrow">155 repères</p><h1>Dictionnaire des images mentales</h1><p>Cherche un mot, retrouve son image et lance son geste animé. La photo reste en place.</p><a class="flash-link primary" href="#flashcards">S’entraîner avec les flashcards</a><a class="quick" href="#repertoire">Voir les images par catégorie ou niveau</a></header>
 <section aria-labelledby="search-title"><h2 id="search-title">Chercher un repère</h2><label for="word">Mot ou groupe de mots</label><input id="word" type="search" placeholder="Par exemple : que" autocomplete="off" spellcheck="false">
 <details class="oral-cues level-cues" id="liaisons-a1" hidden><summary><span class="level-name">A1</span> Relier des phrases simples</summary><p class="small">Ajoute une idée, propose un choix ou donne une raison.</p><div class="oral-words" id="liaisons-a1-words"></div></details>
 <details class="oral-cues level-cues" id="liaisons-b1" hidden><summary><span class="level-name">B1</span> Expliquer et nuancer</summary><p class="small">Explique une décision, oppose deux idées ou raconte ce qui s’est passé.</p><div class="oral-words" id="liaisons-b1-words"></div></details>
@@ -39,6 +49,40 @@
 <details class="oral-cues level-cues" id="adjectifs" hidden><summary><span class="level-name">Adjectifs</span><span class="cue-count" id="adjectifs-count"></span></summary><p class="small">Ils décrivent un nom et s’accordent avec lui : « un sac lourd », « des valises lourdes ».</p><div class="oral-words" id="adjectifs-words"></div></details>
 <details class="oral-cues" id="oral-cues" hidden><summary>8 repères pour parler</summary><p class="small">Choisis un mot, puis dis tes propres phrases à voix haute.</p><div class="oral-words" id="oral-words"></div></details><div id="result" aria-live="polite"><p class="small">Essaie « que », « ce », « c’est » ou « n’est pas ».</p></div></section>
 <section><h2>Utiliser tes images dans un texte</h2><p>Quand tu lis ou entends un mot connu, imagine son geste. Pour réciter, revois le geste et retrouve le mot exact.</p><details><summary>Repérer les images dans un passage</summary><div id="editor"><label for="passage">Ton passage (4 000 caractères au plus)</label><textarea id="passage" rows="4" maxlength="4000" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button id="scan" type="button" class="primary" disabled>Voir les repères</button><button id="demo" type="button">Essayer un exemple</button><button id="clear" type="button" hidden>Effacer</button></div></div><p class="small">Le texte n’est ni enregistré ni envoyé. L’outil signale les formes qu’il reconnaît. Si un mot n’est pas marqué, cherche-le dans le répertoire. Cherche « plus » à la main : son sens change dans « ne… plus ». Pour « ne… pas » séparé par un verbe, cherche le groupe à la main.</p><div id="out" aria-live="polite"></div></details></section>
+<section id="flashcards" aria-labelledby="flash-title">
+  <h2 id="flash-title">Flashcards : de la photo au mot</h2>
+  <p>Regarde la photo. Dis le mot ou l’expression à voix haute, puis retourne la carte.</p>
+  <div id="flash-tools" hidden>
+    <label for="flash-deck">Choisis un paquet</label>
+    <select id="flash-deck"></select>
+    <div class="flash-card">
+      <p id="flash-progress" class="small" tabindex="-1"></p>
+      <div id="flash-round">
+        <img id="flash-image" alt="Image mentale à reconnaître" width="720" height="480" decoding="async">
+        <p id="flash-image-error" class="small" hidden>La photo n’a pas pu s’afficher. Tu peux passer à la suivante.</p>
+        <button id="flash-reveal" class="primary" type="button" aria-controls="flash-answer" aria-expanded="false">Voir la réponse</button>
+        <div id="flash-answer" hidden>
+          <h3 id="flash-word" tabindex="-1"></h3>
+          <p id="flash-why"></p>
+          <p id="flash-example"></p>
+          <p id="flash-contrast" class="small" hidden></p>
+          <div class="flash-actions" aria-label="As-tu retrouvé le mot ?" role="group">
+            <button id="flash-again" type="button">À revoir</button>
+            <button id="flash-yes" class="primary" type="button">J’ai trouvé</button>
+          </div>
+        </div>
+      </div>
+      <div id="flash-done" hidden>
+        <p id="flash-result"></p>
+        <div class="flash-actions">
+          <button id="flash-review" class="primary" type="button">Revoir mes cartes</button>
+          <button id="flash-restart" type="button">Recommencer le paquet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="flash-loading" class="small">Chargement des photos…</p>
+</section>
 <section id="repertoire" aria-labelledby="repertoire-title"><h2 id="repertoire-title">Répertoire des images</h2><p>Ouvre un groupe, puis touche une miniature pour retrouver la photo et son geste animé.</p><div id="cards"></div></section><aside><details><summary>Comment apprendre un repère</summary><ol><li>Lis ou écoute le mot, puis imagine le geste.</li><li>Regarde la scène seule et redis le mot exact, sans lire d’étiquette.</li><li>Utilise la même scène dans un nouveau texte et refais le test demain sans relire d’abord.</li></ol><p class="small">Les <a href="francais-arabe-b2.html">100 phrases françaises</a> sont un point de départ. Les images servent dans d’autres textes.</p></details></aside>
 <p class="small">Certains pictogrammes des gestes : <a href="https://github.com/jdecked/twemoji">Twemoji, Twitter et contributeurs</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (adaptés pour l’animation).</p>
 </main><script type="module">
@@ -336,6 +380,80 @@ function selectBrowse(id){
 browseMode('categorie','Par catégorie',`${Object.keys(photoCards).length} fiches classées par famille ou par usage.`,browseCategories);
 browseMode('niveau','Par niveau','Niveaux indicatifs : ils te donnent un ordre pour apprendre les fiches.',browseLevels);
 selectBrowse('categorie');
+
+// An image-first rehearsal of the same dictionary entries, without a visible word before reveal.
+{
+ const deckSelect=get('flash-deck'), progress=get('flash-progress'), photo=get('flash-image');
+ const reveal=get('flash-reveal'), answer=get('flash-answer'), wordTitle=get('flash-word');
+ const round=get('flash-round'), done=get('flash-done'), retry=get('flash-review');
+ const allWords=Object.keys(photoCards).filter(word=>Boolean(photoCards[word][0]));
+ const available=new Set(allWords);
+ const decks=new Map();
+ const addDeck=(container,id,label,words)=>{
+  const unique=[...new Set(words)].filter(word=>available.has(word));
+  if(!unique.length)return;
+  decks.set(id,unique);
+  const option=node('option',`${label} (${unique.length})`);option.value=id;container.append(option);
+ };
+ addDeck(deckSelect,'all','Toutes les fiches',allWords);
+ const families=node('optgroup');families.label='Par catégorie';deckSelect.append(families);
+ browseCategories.forEach(([label,,words],i)=>addDeck(families,`cat-${i}`,label,words));
+ const levels=node('optgroup');levels.label='Par niveau';deckSelect.append(levels);
+ browseLevels.forEach(([level,label,,words])=>addDeck(levels,level,`${level} : ${label}`,words));
+ let queue=[], index=0, mistakes=[], reviewPass=false, showing=false, broken=false;
+ function shuffled(words){
+  const list=[...words];
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+  return list;
+ }
+ function focusInView(target){
+  target.focus({preventScroll:true});
+  const rect=target.getBoundingClientRect();
+  if(rect.top<0||rect.bottom>window.innerHeight)target.scrollIntoView({block:'nearest'});
+ }
+ function paint(moveFocus){
+  const word=queue[index]; showing=false; broken=false; round.hidden=!word; done.hidden=Boolean(word);
+  answer.hidden=true;wordTitle.textContent='';get('flash-why').textContent='';get('flash-example').textContent='';get('flash-contrast').textContent='';
+  reveal.hidden=false;reveal.textContent='Voir la réponse';reveal.setAttribute('aria-expanded','false');
+  get('flash-image-error').hidden=true;
+  if(word){
+   const [src,,,,,,height=480]=photoCards[word];
+   progress.textContent=`${reviewPass?'Révision : carte':'Carte'} ${index+1} sur ${queue.length}`;
+   photo.hidden=false;photo.alt='Image mentale à reconnaître';photo.height=height;photo.style.aspectRatio=`720 / ${height}`;photo.src=src;
+  }else{
+   photo.removeAttribute('src');progress.textContent=reviewPass?'Révision terminée':'Paquet terminé';
+   const found=queue.length-mistakes.length;
+   get('flash-result').textContent=`${found} sur ${queue.length} retrouvée${found===1?'':'s'}. ${mistakes.length?`${mistakes.length} à revoir.`:'Aucune carte à revoir.'}`;
+   retry.hidden=!mistakes.length;
+  }
+  if(moveFocus)focusInView(progress);
+ }
+ function start(words,review=false,moveFocus=false){queue=shuffled(words);index=0;mistakes=[];reviewPass=review;paint(moveFocus);}
+ function rate(known){if(!queue[index]||(!showing&&!broken))return;if(!known)mistakes.push(queue[index]);index++;paint(true);}
+ photo.addEventListener('error',()=>{
+  if(!queue[index]||showing)return;
+  broken=true;photo.hidden=true;get('flash-image-error').hidden=false;reveal.textContent='Passer cette carte';
+ });
+ reveal.addEventListener('click',()=>{
+  const word=queue[index];if(!word||showing)return;
+  if(broken){rate(false);return;}
+  const [,alt,why,examples,contrast]=photoCards[word];
+  showing=true;wordTitle.textContent=word;
+  get('flash-why').textContent=why??'';
+  get('flash-example').textContent=examples?.[0]?`Exemple : ${examples[0]}`:'';
+  const contrastLine=get('flash-contrast');contrastLine.hidden=!contrast;contrastLine.textContent=contrast?`À distinguer : ${contrast}`:'';
+  photo.alt=alt||'Image mentale';answer.hidden=false;reveal.setAttribute('aria-expanded','true');reveal.hidden=true;
+  focusInView(wordTitle);
+ });
+ get('flash-again').addEventListener('click',()=>rate(false));
+ get('flash-yes').addEventListener('click',()=>rate(true));
+ retry.addEventListener('click',()=>start(mistakes,true,true));
+ get('flash-restart').addEventListener('click',()=>start(decks.get(deckSelect.value),false,true));
+ deckSelect.addEventListener('change',()=>start(decks.get(deckSelect.value)));
+ if(allWords.length){get('flash-tools').hidden=false;get('flash-loading').hidden=true;start(allWords);}
+ else get('flash-loading').textContent='Les photos n’ont pas été chargées. Recharge la page pour réessayer.';
+}
+
 
 get('word').addEventListener('input' ,()=>{const q=formKey(get('word').value), fixed=known.get(q), added=byWord.get(q);const msg=q?'Aucune image répertoriée pour cette forme. Tu peux la garder en texte.':'Essaie « que », « et » ou « grâce à ».';get('result').replaceChildren(fixed?renderCard(fixed,fixed[0],fixed[1],false,true):added?addedCard(added):Object.hasOwn(films,q)?filmCard(q):hasPhoto(q)?photoCard(q):node('p',msg,'small'));});
 const oralGroups=[
