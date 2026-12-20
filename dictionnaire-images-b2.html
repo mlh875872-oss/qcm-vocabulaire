@@ -2,9 +2,9 @@
 <style>
 :root{color-scheme:light;--ink:#392923;--dim:#66594e;--base:#fbf9f5;--raised:#f1ede6;--line:#d3c9bc;--accent:#155749}*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(100%,760px);margin:auto;padding:clamp(18px,5vw,44px) clamp(16px,5vw,46px) 48px}h1,h2,h3{line-height:1.12;margin:0 0 .65em}h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(33px,6vw,57px);letter-spacing:-.035em}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:18px}p{margin:.6em 0}p.small{color:var(--dim);font-size:14px}header{padding:9px 0 16px}.eyebrow,.badge{font-size:14px;font-weight:700;color:var(--accent)}section,aside{border-top:1px solid var(--line);padding:22px 0}label{display:block;font-weight:650}input,textarea{display:block;width:100%;margin:7px 0 0;font:inherit;font-size:16px;padding:9px 11px;min-height:46px;border:1px solid #8c7d6f;border-radius:6px;color:var(--ink);background:#fffdf9}textarea{min-height:108px;resize:vertical}input:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button{font:inherit;font-weight:650;padding:7px 13px;min-height:44px;color:var(--accent);border-radius:6px;border:1px solid var(--accent);background:var(--base);cursor:pointer}button.primary{background:var(--accent);color:#fff}button:disabled{opacity:.54;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}summary{font-weight:650;cursor:pointer;min-height:44px;padding:8px 0}article{border-bottom:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}.visual{display:grid;justify-items:start;gap:6px;margin:9px 0 2px}.visual img{display:block;max-width:100%;width:150px;height:172px;object-fit:contain;background:var(--raised);border-radius:5px}.visual.compact img{width:86px;height:99px}.passage{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--raised);padding:12px;border-radius:6px}mark{background:#c8e6d9;color:var(--ink);padding:0 2px;font-weight:650}ol{padding-left:23px}a{color:var(--accent)}[hidden]{display:none!important}
 .reasons{margin:.5rem 0 .15rem}.new-visual img,.new-visual.compact img{width:min(100%,420px);height:auto;aspect-ratio:8/5}.new-visual img,.new-visual video{background:none}.new-visual video{display:block;width:min(100%,420px);height:auto;border-radius:5px}.new-visual video[hidden]{display:none!important}.quick{display:inline-block;margin-top:8px}.new-entry{padding:9px 0;border-bottom:1px solid var(--line)}.new-entry article{border-bottom:0}
-.new-visual img.cue-photo{aspect-ratio:3/2;max-height:none}
-.scene{margin:.5rem 0 0}.reuse{margin-top:.6rem}.reuse ul{padding-left:1.3rem;margin:.4rem 0 .2rem}.reuse li+li{margin-top:.35rem}</style></head><body><script src="./dictionnaire-b2-photos-01.js" defer></script><script src="./dictionnaire-b2-photos-02.js" defer></script><main>
-<header><p class="eyebrow">24 repères</p><h1>Dictionnaire des images B2</h1><p>Cherche un mot, retrouve son image et garde le même geste dans ton propre texte.</p><a class="quick" href="#repertoire">Aller au répertoire</a></header>
+.new-visual img.cue-photo{aspect-ratio:var(--photo-ratio,3/2);max-height:none}
+.scene{margin:.5rem 0 0}.reuse{margin-top:.6rem}.reuse ul{padding-left:1.3rem;margin:.4rem 0 .2rem}.reuse li+li{margin-top:.35rem}</style></head><body><script src="./dictionnaire-b2-photos-01.js" defer></script><script src="./dictionnaire-b2-photos-02.js" defer></script><script src="./dictionnaire-b2-photos-03.js" defer></script><script src="./dictionnaire-b2-photos-04.js" defer></script><script src="./dictionnaire-b2-photos-05.js" defer></script><script src="./dictionnaire-b2-photos-06.js" defer></script><main>
+<header><p id="total-cards" class="eyebrow">24 repères</p><h1>Dictionnaire des images B2</h1><p>Cherche un mot, retrouve son image et garde le même geste dans ton propre texte.</p><a class="quick" href="#repertoire">Aller au répertoire</a></header>
 <section aria-labelledby="search-title"><h2 id="search-title">Chercher un repère</h2><label for="word">Mot ou groupe de mots</label><input id="word" type="search" placeholder="Par exemple : que" autocomplete="off" spellcheck="false"><div id="result" aria-live="polite"><p class="small">Essaie « que », « ce », « c’est » ou « n’est pas ».</p></div></section>
 <section><h2>Utiliser tes images dans un texte</h2><p>Quand tu lis ou entends un mot connu, imagine son geste. Pour réciter, revois le geste et retrouve le mot exact.</p><details><summary>Repérer les images dans un passage</summary><div id="editor"><label for="passage">Ton passage (4 000 caractères au plus)</label><textarea id="passage" rows="4" maxlength="4000" autocomplete="off" spellcheck="false"></textarea><div class="actions"><button id="scan" type="button" class="primary" disabled>Voir les repères</button><button id="demo" type="button">Essayer un exemple</button><button id="clear" type="button" hidden>Effacer</button></div></div><p class="small">Le texte n’est ni enregistré ni envoyé. L’outil signale les formes qu’il reconnaît. Si un mot n’est pas marqué, cherche-le dans le répertoire. Cherche « plus » à la main : son sens change dans « ne… plus ». Pour « ne… pas » séparé par un verbe, cherche le groupe à la main.</p><div id="out" aria-live="polite"></div></details></section>
 <section id="repertoire"><h2>Répertoire des images</h2><div id="cards"></div></section><aside><details><summary>Comment apprendre un repère</summary><ol><li>Lis ou écoute le mot, puis imagine le geste.</li><li>Regarde la scène seule et redis le mot exact, sans lire d’étiquette.</li><li>Utilise la même scène dans un nouveau texte et refais le test demain sans relire d’abord.</li></ol><p class="small">Les <a href="francais-arabe-b2.html">100 phrases françaises</a> sont un point de départ. Les images servent dans d’autres textes.</p></details></aside>
@@ -39,17 +39,24 @@ function scan(text) {
       continue;
     }
     let matchedGroup=false;
-    const stop=Math.min(tokens.length,i+4);
+    const stop=Math.min(tokens.length,i+longestPhrase);
     for(let j=stop-1;j>i;j--){
       const between=tokens.slice(i+1,j+1).every((t,n)=>{const prev=tokens[i+n];return /^\s+$/u.test(text.slice(prev.index+prev[0].length,t.index));});
       if(!between)continue;
       const stopAt=tokens[j].index+tokens[j][0].length, chunk=text.slice(start,stopAt), phrase=normal(chunk);
-      if(byWord.has(phrase) || (/^à cause (?:du|des)$/u.test(phrase)&&byWord.has('à cause de'))){
-        hits.push({start,end:stopAt,key:byWord.has(phrase)?phrase:'à cause de',matched:chunk}); i=j;matchedGroup=true;break;
+      let group=containsPhrase(phrase)?phrase:null, finish=stopAt;
+      if(!group&&/^à cause (?:du|des)$/u.test(phrase))group='à cause de';
+      if(!group){
+        const elision=tokens[j][0].match(/^(qu|d)['’‘ʼ](?=[\p{L}\p{M}])/iu);
+        if(elision){
+          const stem=normal(text.slice(start,tokens[j].index)+ (elision[1].toLowerCase()==='qu'?'que':'de'));
+          if(containsPhrase(stem)){group=stem;finish=tokens[j].index+elision[0].length;}
+        }
       }
+      if(group){hits.push({start,end:finish,key:group,matched:text.slice(start,finish)});i=j;matchedGroup=true;break;}
     }
     if(matchedGroup)continue;
-    if(known.has(key)||(key!=='plus'&&byWord.has(key))||Object.hasOwn(films,key))hits.push({start,end,key,matched:tok[0]});
+    if(known.has(key)||(key!=='plus'&&containsPhrase(key))||Object.hasOwn(films,key))hits.push({start,end,key,matched:tok[0]});
   }
   return hits;
 }
@@ -147,16 +154,24 @@ for(const c of extra)reasons[c[0]]=c[4];
 const films=globalThis.b2Gestes10??{};
 for(const [word,card] of Object.entries(films))reasons[word]=card[3];
 const byWord=new Map(additions.map(c=>[normal(c[0]),c]));
-function filmCard(word,heading=true,recall=false){
+function filmCard(word,heading=true,recall=false,legacy=false){
+ if(!legacy&&hasPhoto(word))return photoCard(word,heading,recall,false,()=>filmCard(word,false,true,true));
  const file=films[word];const a=node('article');if(heading)a.append(node('h3',recall||word));const div=node('div','','visual new-visual');
  const img=node('img');img.src=file[1];img.alt=file[2]; const v=node('video');v.src=file[0]; v.preload='none';v.muted=true;v.playsInline=true;v.hidden=true;v.setAttribute('aria-label',file[2]);
  const b=node('button','Jouer le geste');b.type='button'; b.addEventListener('click',async()=>{v.currentTime=0;try{await v.play();img.hidden=true;v.hidden=false;b.textContent='Rejouer le geste';}catch{img.hidden=false;v.hidden=true;}});
  div.append(img,v,b);a.append(div);if(!recall)addReason(a,word);return a;
 }
 const photoCards=globalThis.b2PhotoCards??Object.create(null);
+const photoKeys=new Map(Object.keys(photoCards).map(word=>[normal(word),word]));
+const hasPhoto=word=>photoKeys.has(normal(word));
+const containsPhrase=word=>byWord.has(word)||hasPhoto(word);
+const longestPhrase=Math.max(4,...Object.keys(photoCards).map(word=>word.split(/\s+/u).length));
+const newPhotoWords=Object.keys(photoCards).filter(word=>!known.has(normal(word))&&!byWord.has(normal(word))&&!Object.hasOwn(films,normal(word)));
+get('total-cards').textContent=`${known.size+byWord.size+Object.keys(films).length+newPhotoWords.length} repères`;
+
 function photoCard(word,heading=true,recall=false,compact=false,legacy=null){
- const [src,alt,why,examples,contrast,firstFrame]=photoCards[word];const a=node('article');if(heading)a.append(node('h3',recall||word));
- const view=node('div','',`visual new-visual${compact?' compact':''}`);const photo=node('img');photo.src=src;photo.alt=alt;photo.className='cue-photo';photo.width=720;photo.height=480;photo.loading='lazy';photo.decoding='async';view.append(photo);
+ const [src,alt,why,examples,contrast,firstFrame,height=480]=photoCards[word];const a=node('article');if(heading)a.append(node('h3',recall||word));
+ const view=node('div','',`visual new-visual${compact?' compact':''}`);const photo=node('img');photo.src=src;photo.alt=alt;photo.className='cue-photo';photo.width=720;photo.height=height;photo.style.setProperty('--photo-ratio',`720 / ${height}`);photo.loading='lazy';photo.decoding='async';view.append(photo);
  if(firstFrame){
   const play=node('button','Voir l’ouverture');play.type='button';let timer;let started=false;
   const animate=()=>{if(!view.isConnected)return;started=true;clearTimeout(timer);photo.src=firstFrame;photo.alt='La petite porte jaune est fermée.';photo.dataset.state='fermée';timer=setTimeout(()=>{photo.src=src;photo.alt=alt;photo.dataset.state='ouverte';play.textContent='Rejouer l’ouverture';},310);};
@@ -179,7 +194,8 @@ function addedCard(c,heading=true,recall=false,legacy=false){
 for(const c of cards)get('cards').append(renderCard(c,c[0],c[1],true));
 for(const c of additions){const row=node('details','','new-entry');row.append(node('summary',c[0]));row.addEventListener('toggle',()=>{if(row.open&&!row.querySelector('article'))row.append(addedCard(c,false));});get('cards').append(row);}
 for(const word of Object.keys(films)){const row=node('details','','new-entry');row.append(node('summary',word));row.addEventListener('toggle',()=>{if(row.open&&!row.querySelector('article'))row.append(filmCard(word,false));});get('cards').append(row);}
-get('word').addEventListener('input',()=>{const q=formKey(get('word').value), fixed=known.get(q), added=byWord.get(q);const msg=q?'Aucune image répertoriée pour cette forme. Tu peux la garder en texte.':'Essaie « que », « et » ou « grâce à ».';get('result').replaceChildren(fixed?renderCard(fixed,fixed[0],fixed[1],false,true):added?addedCard(added):Object.hasOwn(films,q)?filmCard(q):node('p',msg,'small'));});
+for(const word of newPhotoWords){const row=node('details','','new-entry');row.append(node('summary',word));row.addEventListener('toggle',()=>{if(row.open&&!row.querySelector('article'))row.append(photoCard(word,false));});get('cards').append(row);}
+get('word').addEventListener('input' ,()=>{const q=formKey(get('word').value), fixed=known.get(q), added=byWord.get(q);const msg=q?'Aucune image répertoriée pour cette forme. Tu peux la garder en texte.':'Essaie « que », « et » ou « grâce à ».';get('result').replaceChildren(fixed?renderCard(fixed,fixed[0],fixed[1],false,true):added?addedCard(added):Object.hasOwn(films,q)?filmCard(q):hasPhoto(q)?photoCard(q):node('p',msg,'small'));});
 let current=null,hidden=false;
 function edit(){current=null;hidden=false;get('editor').hidden=false;get('scan').disabled=!get('passage').value.trim();get('clear').hidden=!get('passage').value;get('out').replaceChildren();}
 function render(){const container=get('out');container.replaceChildren();get('editor').hidden=hidden;if(current===null)return;const hits=scan(current);
@@ -187,7 +203,7 @@ function render(){const container=get('out');container.replaceChildren();get('ed
  if(!hits.length){container.append(node('p','Aucun repère reconnu. Tu peux rechercher les mots un par un.'));return;}
  const action=node('button',hidden?'Revoir les mots':'Réciter avec les images');action.id='switch-mode';action.type='button';action.addEventListener('click',()=>{hidden=!hidden;render();get('switch-mode').focus();});container.append(action);
  if(hidden)container.append(node('p','Retrouve les mots exacts dans l’ordre.','small'));
- hits.forEach((h,i)=>{const c=known.get(h.key);const label=hidden?`Image ${i+1}`:false;if(c)container.append(renderCard(c,label||h.matched,hidden?c[2]:c[1],true));else if(byWord.has(h.key))container.append(addedCard(byWord.get(h.key),true,label));else if(Object.hasOwn(films,h.key))container.append(filmCard(h.key,true,label));});
+ hits.forEach((h,i)=>{const c=known.get(h.key);const label=hidden?`Image ${i+1}`:false;if(c)container.append(renderCard(c,label||h.matched,hidden?c[2]:c[1],true));else if(byWord.has(h.key))container.append(addedCard(byWord.get(h.key),true,label));else if(Object.hasOwn(films,h.key))container.append(filmCard(h.key,true,label));else if(hasPhoto(h.key))container.append(photoCard(h.key,true,label));});
 }
 get('passage').addEventListener('input',edit);get('scan').addEventListener('click',()=>{current=get('passage').value;hidden=false;render();});get('demo').addEventListener('click',()=>{get('passage').value=demo;edit();current=demo;render();});get('clear').addEventListener('click',()=>{get('passage').value='';edit();get('passage').focus();});
 </script></body></html>
