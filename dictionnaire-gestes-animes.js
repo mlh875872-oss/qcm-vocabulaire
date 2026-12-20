@@ -118,16 +118,33 @@ alors que|Montre les deux gestes en même temps : ouvrir le livre et lever le t�
 c’est pourquoi|La voiture reste en panne : poursuis à pied.|🚗:87 0:91,84|⚠️:37 0:87,37|walk:77 0:126,85,0,.68,.33 .29:136,85,0,.8,1 .84:240,86 1:252,86
 aussi|Ouvre un premier parapluie, puis un second pareil.|walk:70 0:90,95 .77:112,97 1:114,97|walk:70 0:219,95 .77:241,97 1:243,97|☂️:78 0:87,46,0,.18,0 .33:95,50,0,.97 1:112,48|☂️:78 0:218,46,0,.18,0 .39:220,46,0,.18,0 .67:237,50,0,.97 1:242,48
 finalement|Écarte les échantillons, puis passe le rouleau de la couleur choisie.|palette:95 0:87,77 .81:61,88,-14,.72,.6 1:59,90,-14,.69,.52|paint:113 0:218,75,0,.48,.16 .66:217,76,0,.82,.9 1:218,76,0,1,1|roller:65 0:172,99,-12 .61:218,57,0 .85:252,95,9 1:257,99,9
-souvent|Allume quatre lampes sur cinq : cela arrive beaucoup de fois.|week5:247 0:159,81|halo:64 0:63,80,0,.5,0 .25:63,80|halo:64 0:110,80,0,.5,0 .42:110,80|halo:64 0:207,80,0,.5,0 .65:207,80|halo:64 0:254,80,0,.5,0 .83:254,80
-rarement|Allume une seule lampe sur cinq : les autres restent éteintes.|week5:247 0:159,81|point:61 0:57,44,16 .56:124,56,18 .86:132,53,18 1:132,53,18|halo:66 0:158,80,0,.27,0 .51:158,80,0,.27,0 .76:158,80
-vite|Fais courir le personnage : il arrive en quelques foulées.|finish:77 0:258,81|run:66 0:57,91 .10:57,91 .46:252,91 .56:265,91 1:265,91
-lentement|Traverse la scène à petits pas, sans te presser.|finish:77 0:258,82|walk:65 0:56,93 .30:112,93 .54:155,93 .75:200,93 1:248,93
+souvent|Allume quatre ampoules sur cinq : cela arrive beaucoup de fois.|week5:248 0:159,81|halo:58 0:63,80,0,.45,0 .25:63,80|halo:58 0:110,80,0,.45,0 .42:110,80|halo:58 0:207,80,0,.45,0 .65:207,80|halo:58 0:254,80,0,.45,0 .83:254,80
+rarement|Allume seulement l’ampoule du milieu : les autres restent éteintes.|week5:248 0:159,81|point:61 0:57,44,16 .56:124,56,18 .86:132,53,18 1:132,53,18|halo:59 0:158,80,0,.27,0 .36:158,80,0,.27,0 .54:158,80
+vite|Suis les grandes foulées et regarde comme le coureur traverse la piste en peu de temps.|finish:77 0:258,81|run:66 0:57,91 .08:57,91 .47:252,91 .57:265,91 1:265,91
+lentement|Suis l’escargot : il n’avance que de quelques cailloux.|pebbleStrip:230 0:165,109|slowSnail:86 0:119,82 .35:129,82 .72:142,82 1:154,82
 doucement|Abaisse doucement la plume pour ne pas froisser ses barbes.|palm:64 0:180,109,-5|🪶:65 0:106,39,-13 .36:127,56,-13 .65:150,67,-10 1:173,77,-7
 lourd|Soulève la caisse : le bras peine et la caisse ne monte qu’un peu.|📦:77 0:171,104 .49:171,101 .80:171,83 1:171,83|palm:56 0:136,126,-6 .51:138,119,-6 .81:138,101,-9 1:138,101,-9
-léger|Soulève le carton vide d’une seule main, d’un coup.|emptyBox:78 0:170,101 .35:170,101 .69:173,42,0,.91 1:173,42,0,.91|palm:56 0:146,123,-8 .35:146,123,-8 .69:148,64,-8 1:148,64,-8
+léger|La paume suffit : soulève la pile de petits cartons d’une main.|lightStack:74 0:169,94 .26:169,94 .66:173,46 1:173,46|palm:59 0:147,111,-6 .26:147,111,-6 .66:151,63,-6 1:151,63,-6
 fragile|Pose le verre sans le cogner : baisse la main avec précaution.|plate:123 0:166,116|glass:81 0:165,52 .37:165,58 .84:165,86 1:165,86|pinch:69 0:194,34,1 .35:194,44,1 .79:194,65,1 .96:228,50,-13 1:231,49,-15
 ouvert|Fais pivoter le battant et laisse un passage bien visible.|frame:99 0:161,80|door:91 0:161,80 .27:161,80 .79:119,80,-9,.83 1:119,80,-9,.83
 fermé|Rabats le battant jusqu’à ce qu’il bloque entièrement le passage.|frame:99 0:161,80|door:91 0:119,80,-9,.83 .22:119,80,-9,.83 .81:161,80 1:161,80
+tôt|Fais apparaître le soleil : le paysage commence à s’éclairer.|nightSky:245 0:158,62,0,1,.85 .85:158,62,0,1,.12 1:158,62,0,1,.12|Sunrise:108 0:158,105,0,.68,.10 .68:158,57,0,1,.96 1:158,57,0,1,.96|ridge:242 0:159,112
+tard|Éteins les fenêtres l’une après l’autre ; une seule reste allumée.|nightSky:244 0:160,65,0,1,.95|moon:42 0:249,36|littleHome:151 0:159,86|halo:14 0:107,90,0,1,1 .32:107,90,0,1,0 1:107,90,0,1,0|halo:14 0:157,90,0,1,1 .67:157,90,0,1,0 1:157,90,0,1,0|halo:14 0:207,90
+ensemble|Fais descendre les deux personnes dans la même direction, chacune avec son carton.|stepPair:210 0:158,104|walk:62 0:63,49 .80:179,96 1:179,96|walk:62 0:121,58 .80:239,108 1:239,108|📦:32 0:80,52 .80:199,100 1:199,100|📦:32 0:140,61 .80:258,110 1:258,110
+encore|Verse une première fois, marque un arrêt, puis ajoute un peu d’eau.|cupClear:116 0:178,75|waterStripe:67 0:178,100,0,.20,0 .40:178,91,0,.76,1 .55:178,91,0,.76,1 .90:178,74,0,1,1 1:178,74,0,1,1|drop:21 0:180,36,0,.9,0 .18:180,40,0,.9,1 .37:180,80,0,.82,0 .55:180,39,0,.82,0 .68:180,42 .88:180,64,0,.82,0 1:180,64,0,.82,0
+dehors|Fais franchir le seuil au personnage et au vélo jusqu’au chemin, côté arbres.|frame:84 0:79,67|twigTree:109 0:266,71|walk:70 0:54,88 .75:206,94 1:219,94|wheel:37 0:75,104 .75:227,110 1:240,110|wheel:37 0:102,104 .75:254,110 1:267,110|bikeBody:62 0:87,94 .75:239,100 1:252,100
+dedans|Place le vêtement entre les bords de la valise, pas à côté.|suitcaseOpen:147 0:188,95|cloth:77 0:88,35,-12 .26:101,45,-7 .82:187,91,0,.82 1:187,91,0,.82|palm:59 0:54,49,3 .82:152,94,3 .98:80,60,-4 1:74,57,-5
+plein|Fais monter l’eau jusqu’au bord du verre.|waterStripe:83 0:158,103,0,.44,.55 .55:158,81,0,.82,1 1:158,62,0,1,1|cupClear:143 0:158,74|drop:20 0:160,28,0,1,0 .22:160,38 .49:160,76,0,1,0 .63:160,36,0,1,.9 .90:160,69,0,.9,0 1:160,69,0,.9,0
+vide|Incline le verre, laisse partir les dernières gouttes, puis redresse-le.|cupClear:143 0:158,72 .43:158,62,-103 .66:158,62,-103 1:158,72,0|drop:24 0:116,53,0,.8,0 .45:101,80 .65:93,121,0,.65,.37 .90:93,124,0,.55,0 1:93,124,0,.55,0
+urgent|Les dernières secondes passent : l’action doit commencer tout de suite.|clockFace:107 0:115,79|needle:93 0:115,79,-100 .43:115,79,-22 .70:115,79,55 1:115,79,165|walk:58 0:208,94 .40:208,94 .62:217,94,0,1,0 1:217,94,0,1,0|run:63 0:208,94,0,1,0 .55:219,94,0,1,1 1:276,94,0,1,1|bolt:40 0:194,41,0,.40,0 .66:194,40,0,1 1:198,40
+hésitant|Va vers le vêtement de gauche, puis vers celui de droite, sans saisir l’un des deux.|shirtTeal:88 0:84,63|shirtAmber:88 0:236,63|point:70 0:160,113,-92 .30:120,107,-127 .54:160,113,-88 .80:205,109,-41 1:160,115,-91
+fiable|Quand l’autre tire, la corde reste tenue : il peut compter sur son partenaire.|ropeUp:194 0:155,74,0,1,.76 .77:155,74,-8,1,1 1:155,74,-8,1,1|pinch:75 0:102,101,-15 .53:105,101,-10 .81:106,101,-5 1:106,101,-5|pinch:68 0:209,48,157 .77:223,42,148 1:223,42,148|check:48 0:163,46,0,.5,0 .66:164,42,0,.77,.86 1:165,41,0,1,1
+fier|Soulève la médaille : ce sont les efforts accomplis qu’elle rappelle.|face:87 0:213,65|pinch:65 0:115,105,-17 .37:118,87,-15 .76:130,63,-9 1:130,63,-9|medalCue:82 0:159,104 .37:163,89 .76:178,69 1:178,69|spark:31 0:174,31,0,.3,0 .79:171,35,0,1,1 1:171,35,0,.85,.87
+patient|La ligne ne bouge presque pas : attends sans la tirer.|pondCue:245 0:170,112|fishingRod:162 0:123,74|littleFloat:32 0:185,106 .28:185,102 .61:185,107 1:185,103|clockFace:57 0:260,46|needle:51 0:260,46,0 .56:260,46,130 1:260,46,270
+prudent|Avant de partir, ramène la sangle du casque sous le menton.|face:92 0:157,78|helmetCue:105 0:157,47|bandLeft:64 0:137,88,12 .74:142,91,-6 1:142,91,-6|bandRight:64 0:183,85,-11 .74:173,90,6 1:173,90,6|pinch:54 0:220,116,-100 .56:180,113,-124 .83:165,108,-122 1:187,119,-120
+curieux|Approche la loupe de la fleur pour voir ses détails.|flowerCue:87 0:196,77|lens:90 0:98,105,-8 .24:116,93,-9 .74:205,77,0,1.20 1:205,77,0,1.20
+généreux|Tends le carton : suis le trajet d’une paire de mains à l’autre.|palm:73 0:88,104,-8 .68:137,102,-6 1:82,103,-8|palmFlip:73 0:247,105,8 .68:181,105,8 1:244,101,7|📦:85 0:110,70 .68:159,70 1:223,69
+soulagé|Les clés réapparaissent ; la main rejoint la poitrine, puis les épaules retombent.|torsoCue:103 0:191,84 .62:191,84 1:191,95|keyCue:67 0:96,93,0,.6,0 .60:98,82,0,.86,1 1:101,75,-8,1,1|palm:58 0:269,99,-17 .66:217,91,-21 1:217,100,-21
 `.trim();
 /* Original SVG props. Each lives in a 100 × 100 box centred on (0,0). */
 const ink='#2b4846', teal='#167566', blue='#367cb2', gold='#eeb656', rose='#d65871', brown='#8c5c43', cream='#fffefa', cyan='#a3d5dd', lilac='#8a74be';
@@ -153,6 +170,24 @@ const wheel=ell(0,0,44,44,cream,ink,4)+ell(0,0,9,9,gold,ink,2)+Array.from({lengt
 const cone=p('M-26 -26 H26 L0 41 Z',gold,brown,2)+p('M-16 -16 L13 5 M-7 7 L8 -8 M-9 22 L8 6','none',brown,2);
 const ball=(f,shine)=>ell(0,0,45,44,f)+ell(-14,-16,15,10,shine);
 const svg={
+pebbleStrip:ell(0,8,50,8,'#cfb69f')+[-41,-30,-13,-3,11,26,39].map((x,i)=>ell(x,7+(i%3)*3,3+i%4,2,i%2?'#997963':'#a58c74')).join(''),
+slowSnail:p('M-43 28 Q-30 19 4 22 L27 12 Q38 3 43 12 Q48 20 41 28 Q27 35 -43 28Z','#d1a05c',ink,2)+p('M29 14 L32 1 M36 12 L43 -1','none',ink,2)+ell(0,5,27,23,'#b77848',brown,3)+p('M17 3 C14 -12 -17 -11 -14 5 C-10 18 12 16 9 5 C6 -3 -3 -3 -4 7','none','#eccd86',3),
+lightStack:rect(-27,13,55,31,'#cf9653',2,brown,2)+rect(-22,-12,46,25,'#dfac67',2,brown,2)+rect(-18,-38,38,26,'#e7bc80',2,brown,2),
+nightSky:rect(-49,-26,98,58,'#293c62',4)+ell(-28,-9,1,1,cream)+ell(22,5,1,1,cream)+ell(12,-17,1,1,cream),
+littleHome:p('M-47 24 V-7 L0 -31 47 -7 V24 Z','#536488',ink,2)+[-33,0,33].map(x=>rect(x-6,-6,12,17,'#989b98',1,ink,2)).join(''),
+stepPair:p('M-46 -8 H-26 V-3 H-7 V4 H12 V11 H31 V18 H48','none',brown,2),
+cupClear:p('M-27 -37 H27 L20 35 H-20Z','#edfbff40',blue,3)+p('M-20 -31 L-15 27','none','#abd2e1',2),waterStripe:p('M-28 -9 Q1 -5 28 -9 L24 9 H-24 Z','#74bfdd','none'),
+twigTree:p('M0 48 V-18','none',brown,5)+ell(0,-23,34,23,'#679b6b',teal,2)+ell(-16,-29,17,14,'#87ae71'),
+bikeBody:p('M-20 14 L-5 -15 L17 12 H-20 L2 -9 L21 -12 L26 14 M20 -14 L18 -25 H28 M-12 -15 H1','none',blue,3),
+suitcaseOpen:rect(-44,-12,88,45,'#aa774c',6,brown,4)+rect(-38,-7,76,34,'#dfc9a8',3)+p('M-42 -12 L-40 -40 H40 L43 -12','none',brown,7)+p('M-11 34 Q-11 45 0 44 Q11 45 11 34','none',brown,3),
+clockFace:clock,shirtTeal:p('M-43 -27 L-17 -43 Q0 -23 17 -43 L43 -27 33 -7 21 -11 21 44 H-21 V-11 L-33 -7Z','#72a99d',teal,3),shirtAmber:p('M-43 -27 L-17 -43 Q0 -23 17 -43 L43 -27 33 -7 21 -11 21 44 H-21 V-11 L-33 -7Z','#d99b52',brown,3),
+ropeUp:p('M-37 25 Q-16 10 20 -4 L38 -13','none','#8e6247',6)+p('M-36 24 Q-16 9 20 -5 L38 -14','none','#e4a864',3),
+medalCue:p('M-25 -43 L-11 -12 H11 L25 -43','none',rose,8)+ell(0,13,25,25,gold,brown,2)+ell(0,13,16,16,'#ffdc83',brown,2),
+pondCue:ell(0,6,50,10,'#86b3bd')+p('M-45 5 H45 M-22 8 H35','none','#bbd8d8',1),fishingRod:p('M-46 20 Q-14 -11 35 -23 Q48 -10 38 18','none',brown,2.7)+p('M35 -22 Q45 -9 38 18','none','#527677',1),littleFloat:ell(0,0,9,12,rose,ink,2)+p('M0 -20 V-9','none',ink,3),
+helmetCue:p('M-36 13 C-34 -22 -8 -41 20 -25 Q42 -15 41 9 H15 L4 21 H-33Z',blue,ink,3)+p('M-12 0 Q-8 -14 7 -18 M9 3 Q18 -5 25 -5','none',cream,3),bandLeft:p('M-12 -27 L7 22','none',ink,5),bandRight:p('M12 -27 L-7 22','none',ink,5),
+flowerCue:p('M0 48 V2 Q2 30 24 21','none',teal,4)+[0,72,144,216,288].map(a=>`<g transform="rotate(${a})">${ell(0,-18,10,15,rose)}</g>`).join('')+ell(0,0,10,10,gold),
+torsoCue:face+p('M-45 49 Q-48 25 -18 23 L19 23 Q46 25 45 49Z','#91ab8c',teal,2),keyCue:ell(-19,-7,17,18,'none',gold,7)+p('M-5 3 L39 31 M24 22 L20 31 M31 27 L29 36','none',brown,6),
+
 point:hand,palm,palmFlip:`<g transform="scale(-1 1)">${palm}</g>`,pinch,face, check, spark:ray, dot:ell(0,0,43,43,ink),
 blue:ball(blue,'#90badb'),green:ball('#74af7e','#b9db9e'),pink:ball(rose,'#f1a5b5'),scoop:ball('#df9b58','#f9c990'),
 well:ell(0,9,47,27,'#74817f',ink)+ell(0,-1,45,21,'#424f4f',ink)+p('M-43 -3 Q0 26 43 -3'),bucket:p('M-34 -13 H34 L24 37 H-24Z',blue,ink)+p('M-28 -15 Q-26 -50 0 -50 Q26 -50 28 -15'),
@@ -241,22 +276,6 @@ const sceneList=script.split('\n').map((row)=>{
   return [word,{label,tracks}];
 });
 const scenes=new Map(sceneList);
-const classEntries={
- 'souvent':['Adverbe','Des lampes sont allumées dans quatre cases sur cinq.','La plupart des cases sont allumées. Cela montre qu’une chose arrive de nombreuses fois.',['Je prends souvent le tram.','Il vient souvent le samedi.'],'« Souvent » : beaucoup de fois. « Toujours » : à chaque fois.'],
- 'rarement':['Adverbe','Une seule lampe est allumée sur cinq.','Les cases presque toutes éteintes rappellent que cela arrive très peu.',['Je mange rarement au restaurant.','Elle est rarement en retard.'],'« Rarement » : peu de fois. « Jamais » : pas une seule fois.'],
- 'vite':['Adverbe','Un coureur atteint le drapeau en quelques foulées.','Le drapeau est atteint très tôt : le geste rappelle la vitesse.',['Elle parle vite.','Rentre vite, il va pleuvoir.'],'« Vite » décrit l’action. « Rapide » est un adjectif : une réponse rapide.'],
- 'lentement':['Adverbe','Un personnage avance à petits pas vers le drapeau.','L’arrivée prend du temps : les petits pas rappellent l’allure lente.',['Parle lentement, s’il te plaît.','Le bus avance lentement.'],'« Lentement » précise l’action. « Lent » s’accorde : une marche lente.'],
- 'doucement':['Adverbe','Une plume se pose avec délicatesse sur une main.','L’image rappelle un geste sans choc, sans bruit ou sans brusquerie.',['Ferme la porte doucement.','Parle doucement, le bébé dort.'],'« Doucement » peut vouloir dire sans bruit ou sans brusquerie. « Lentement » parle surtout de la vitesse.'],
- 'lourd':['Adjectif','Une main peine à soulever une caisse pleine.','La caisse résiste parce qu’elle pèse beaucoup.',['Mon sac est lourd.','Ces valises sont lourdes.'],'« Lourd » : qui pèse beaucoup. « Gros » : qui prend de la place.'],
- 'léger':['Adjectif','Une main lève un carton vide sans effort.','Un objet léger pèse peu, même s’il est volumineux.',['Ce manteau est léger.','Je porte des chaussures légères.'],'« Léger » parle du poids. « Petit » parle de la taille.'],
- 'fragile':['Adjectif','Une main tient un verre au-dessus d’un plateau.','Le verre peut se casser : la main le pose avec précaution.',['Ce verre est fragile.','Range les objets fragiles dans la boîte.'],'« Fragile » peut se casser ou s’abîmer facilement. « Cassé » a déjà subi un choc ou une rupture.'],
- 'ouvert':['Adjectif','Le battant est de côté, le passage est libre.','On voit que la porte ne bloque plus le passage.',['La porte reste ouverte.','Le musée est ouvert le dimanche.'],'« Ouvert » dit ici l’état. « Ouvrir » nomme l’action.'],
- 'fermé':['Adjectif','Le battant couvre entièrement le passage.','Le battant empêche de passer : c’est l’état de la porte.',['La fenêtre est fermée.','Les magasins sont fermés le dimanche.'],'« Fermé » ne veut pas forcément dire « fermé à clé ».']
-};
-globalThis.b2PhotoCards ??= Object.create(null);
-for(const [word,[kind,alt,why,examples,contrast]] of Object.entries(classEntries)){
-  globalThis.b2PhotoCards[word]=[null,alt,why,examples,contrast,null,342,null,kind];
-}
 const N='http://www.w3.org/2000/svg';
 const el=(tag,props={})=>{const n=document.createElementNS(N,tag);for(const [k,v] of Object.entries(props))n.setAttribute(k,v);return n;};
 function setup(scene,label){
