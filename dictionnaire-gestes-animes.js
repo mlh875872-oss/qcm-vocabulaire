@@ -145,6 +145,18 @@ prudent|Avant de partir, ramène la sangle du casque sous le menton.|face:92 0:1
 curieux|Approche la loupe de la fleur pour voir ses détails.|flowerCue:87 0:196,77|lens:90 0:98,105,-8 .24:116,93,-9 .74:205,77,0,1.20 1:205,77,0,1.20
 généreux|Tends le carton : suis le trajet d’une paire de mains à l’autre.|palm:73 0:88,104,-8 .68:137,102,-6 1:82,103,-8|palmFlip:73 0:247,105,8 .68:181,105,8 1:244,101,7|📦:85 0:110,70 .68:159,70 1:223,69
 soulagé|Les clés réapparaissent ; la main rejoint la poitrine, puis les épaules retombent.|torsoCue:103 0:191,84 .62:191,84 1:191,95|keyCue:67 0:96,93,0,.6,0 .60:98,82,0,.86,1 1:101,75,-8,1,1|palm:58 0:269,99,-17 .66:217,91,-21 1:217,100,-21
+soudain|Sans prévenir, une rafale retourne le parapluie.|umbrella:103 0:153,78,-6 .48:153,78,-6 .55:171,79,97 .67:182,84,171 1:184,85,182|windBurst:106 0:64,78,0,1,0 .44:72,79,0,1,0 .53:94,78 .69:255,78,0,1,.7 1:279,82,0,1,0
+presque|Le ballon touche le bord du panier, mais il rebondit vers l’extérieur.|hoopCue:125 0:177,82|basketCue:41 0:78,65 .34:130,32 .61:160,66 .76:118,54 1:86,101
+ici|Pose le doigt sur un seul point de la carte : c’est exactement là.|mapCue:146 0:161,76|point:70 0:93,105,-28 .55:116,92,-11 .74:119,91,-13 1:115,95,-14|dot:21 0:149,83,0,.82,0 .53:150,83,0,.82,0 .67:150,83 1:150,83
+loin|Suis la silhouette : elle s’éloigne et devient de plus en plus petite.|roadCue:240 0:160,97|walk:74 0:155,128,0,.82 .46:159,100,0,.58 .82:160,69,0,.29 1:160,62,0,.22
+heureusement|La pluie tombe d’un coup ; heureusement, le parapluie protège la personne.|rain:204 0:159,56,0,1,0 .39:159,56,0,1,0 .57:159,68 1:159,74,0,1,.73|torsoCue:67 0:162,111|umbrella:102 0:241,101,16 .37:238,97,15 .61:160,65 .90:160,65 1:160,65|spark:28 0:214,51,0,.8,0 .65:214,51,0,.8,0 .78:214,49 1:214,49
+immédiatement|Le bouton s’allume à l’instant où le doigt le touche.|press:93 0:179,84|halo:52 0:179,81,0,.7,0 .50:179,81,0,.7,0 .55:179,81,0,.9,.98 .77:179,81,0,.88,.9 1:179,81,0,.88,.9|point:83 0:68,86 .52:141,84 .66:141,84 .93:96,85 1:96,85
+attentif|Approche la main de l’oreille pour bien écouter.|listeningCue:122 0:169,73|palm:67 0:77,110,-48 .44:97,92,-57 .73:127,74,-66 1:127,74,-66|soundCue:43 0:239,70,0,1,0 .65:237,70,0,1,0 .84:226,71 1:218,70,0,.91,.93
+déçu|Après le résultat espéré, le visage baisse et tombe dans les mains.|scoreCue:71 0:75,79|torsoCue:108 0:202,72 .37:202,72 .72:208,90,15 1:208,91,15|palm:59 0:113,114,-17 .38:113,114,-17 .75:176,91,-22 1:176,91,-22|palmFlip:55 0:283,114,18 .38:283,114,18 .75:239,93,28 1:239,93,28
+reconnaissant|Sors la carte de l’enveloppe : c’est un merci pour l’aide reçue.|envelopeCue:126 0:151,105|thanksCue:105 0:151,91,0,.63,.1 .45:153,76,0,.77,.72 .81:153,51,-7,1,1 1:153,51,-7,1,1|pinch:61 0:261,76,-152 .47:195,77,-148 .82:193,51,-151 1:193,51,-151
+équitable|Écarte les deux moitiés de pomme : une part pour chaque personne.|plate:105 0:76,112|plate:105 0:244,112|appleHalf:112 0:160,81 .37:158,81 .79:99,79,-5 1:99,79,-5|appleOther:112 0:160,81 .37:162,81 .79:219,79,5 1:219,79,5
+persévérant|La main manque la prise. Elle repart d’en bas et réussit à la saisir.|climbCue:140 0:204,74|pinch:67 0:121,118,-72 .22:168,69,-39 .47:124,109,-82 .83:202,59,-26 1:202,59,-26|spark:30 0:226,48,0,.4,0 .79:226,48,0,.4,0 .90:226,48,0,1,1 1:226,48,0,1,1
+solidaire|Tends la main à l’autre randonneur et tire-le jusqu’à toi.|ledgeCue:190 0:220,113|walk:68 0:233,75,0,1,1|walk:70 0:85,111,-16 .54:110,104,-13 .83:156,81,-9 1:172,76,0|palmFlip:54 0:191,87,10 .42:167,94,10 .67:148,96,15 1:196,82,7
 `.trim();
 /* Original SVG props. Each lives in a 100 × 100 box centred on (0,0). */
 const ink='#2b4846', teal='#167566', blue='#367cb2', gold='#eeb656', rose='#d65871', brown='#8c5c43', cream='#fffefa', cyan='#a3d5dd', lilac='#8a74be';
@@ -170,6 +182,17 @@ const wheel=ell(0,0,44,44,cream,ink,4)+ell(0,0,9,9,gold,ink,2)+Array.from({lengt
 const cone=p('M-26 -26 H26 L0 41 Z',gold,brown,2)+p('M-16 -16 L13 5 M-7 7 L8 -8 M-9 22 L8 6','none',brown,2);
 const ball=(f,shine)=>ell(0,0,45,44,f)+ell(-14,-16,15,10,shine);
 const svg={
+windBurst:p('M-47 -21 H12 Q39 -22 37 -35 M-37 2 H32 Q49 2 46 -13 M-47 25 H14 Q40 25 37 37','none','#508ea1',4),
+basketCue:ball('#dd7f38','#f3b57c')+p('M-43 0 H43 M0 -43 Q-16 0 0 43 M-25 -34 Q-2 -9 27 -35 M-29 35 Q-5 13 27 35','none',brown,5),
+hoopCue:rect(8,-31,42,38,'#deebea',4,ink,3)+p('M-43 2 H39 M-39 5 L-24 40 H15 L32 5 M-29 8 L8 40 M17 6 L-14 40','none',blue,3)+ell(-3,4,39,8,'none',rose,4),
+mapCue:p('M-48 -28 L-17 -37 L14 -27 L48 -35 V33 L15 40 L-17 31 L-48 39 Z','#e0e9c7',teal,3)+p('M-17 -37 V31 M14 -27 V40 M-40 14 Q-6 28 2 -5 T41 -16','none',blue,3.5),
+roadCue:p('M-48 20 L-4 -15 H4 L48 20Z','#b3b4a8','none')+p('M0 -12 V-7 M0 -2 V4 M0 10 V17','none',cream,1.8),
+listeningCue:face+ell(-29,-1,6,10,'#f6c99f',ink,2),soundCue:p('M-12 -19 Q-31 0 -12 19 M2 -28 Q-25 0 2 28 M17 -38 Q-18 0 17 38','none',teal,4),
+scoreCue:rect(-45,-34,90,69,cream,7,teal,3)+p('M0 -27 V26 M-32 15 H-17','none',teal,3)+text('0   1',26,ink,4),
+envelopeCue:rect(-47,-22,94,49,'#e8cca6',4,brown,2)+p('M-45 -19 L0 11 L45 -19','none',brown,3),thanksCue:rect(-46,-25,92,49,cream,5,teal,2)+text('Merci',22,teal,7),
+climbCue:rect(-42,-43,84,86,'#d5ddd1',5,teal,2)+ell(-19,14,9,6,blue)+ell(14,-14,11,7,rose)+ell(25,20,9,6,gold)+ell(-12,-27,7,5,teal),
+ledgeCue:p('M-49 21 H-15 L6 -14 H49 V27 H-49 Z','#b0a694',brown,2),
+
 pebbleStrip:ell(0,8,50,8,'#cfb69f')+[-41,-30,-13,-3,11,26,39].map((x,i)=>ell(x,7+(i%3)*3,3+i%4,2,i%2?'#997963':'#a58c74')).join(''),
 slowSnail:p('M-43 28 Q-30 19 4 22 L27 12 Q38 3 43 12 Q48 20 41 28 Q27 35 -43 28Z','#d1a05c',ink,2)+p('M29 14 L32 1 M36 12 L43 -1','none',ink,2)+ell(0,5,27,23,'#b77848',brown,3)+p('M17 3 C14 -12 -17 -11 -14 5 C-10 18 12 16 9 5 C6 -3 -3 -3 -4 7','none','#eccd86',3),
 lightStack:rect(-27,13,55,31,'#cf9653',2,brown,2)+rect(-22,-12,46,25,'#dfac67',2,brown,2)+rect(-18,-38,38,26,'#e7bc80',2,brown,2),
