@@ -17,7 +17,7 @@ une fois que|Perfore le ticket, puis fais avancer le plateau.|ticket:76 0:111,98
 pendant que|Balance le pendentif pendant que le fouet et la bobine tournent.|pendulum:68 0:71,64,28 .25:89,67,-28 .50:71,64,28 .75:89,67,-28 1:71,64,28|🥣:59 0:167,95|whisk:53 0:157,63,-28 .25:177,65,29 .50:157,63,-28 .75:177,65,29 1:157,63,-28|🧵:53 0:250,83,0 .5:250,83,180 1:250,83,360
 plus|Presse le soufflet : le ballon prend du volume.|bellows:75 0:100,88 .34:111,91,0,.75 .65:101,90,0,.9 1:102,90,0,.9|🎈:69 0:213,97,0,.42 .27:213,97,0,.42 .83:213,79,0,1.23 1:213,79,0,1.23
 moins|Retire la boule du haut : il en reste deux.|cone:66 0:150,109|scoop:47 0:150,80|green:47 0:150,61|pink:47 0:150,42 .32:150,42 .75:235,30,0,.78,.33 1:255,22,0,.5,0
-facile|Laisse glisser la plume toute seule le long de la pente.|ramp:177 0:156,84|🪶:43 0:86,40,-18 .85:231,103,3 1:236,106,3
+facile|Pousse la pièce géante d’un seul doigt : elle s’emboîte sans effort.|puzzle:100 0:213,74|piece:48 0:101,77 .68:206,75 1:206,75|point:55 0:60,91 .68:158,88 1:155,92
 pour|Vise le milieu de la cible et verse l’eau dans l’entonnoir.|target:42 0:158,111|funnel:75 0:113,53,-16 .37:159,54 1:159,54|drop:37 0:160,75,0,.5,0 .40:160,75,0,.5,0 .48:160,75,0,.65,1 .81:160,106,0,.95,1 1:160,108,0,.8,0
 du coup|Pousse la première boule : elle en chasse une deuxième.|cue:68 0:63,82 .28:92,82 .51:72,82 1:72,82|blue:31 0:132,82 .28:132,82 .63:185,82 1:185,82|pink:31 0:209,82 .59:209,82 .96:277,82 1:278,82
 par conséquent|Fais tomber le premier domino et suis la chaîne jusqu’au gong.|domino:37 0:52,96 .28:57,103,70 1:57,103,70|domino:37 0:89,96 .23:89,96 .48:101,103,70 1:101,103,70|domino:37 0:131,96 .43:131,96 .68:144,103,70 1:144,103,70|domino:37 0:171,96 .64:171,96 .81:187,103,70 1:187,103,70|gong:58 0:214,93 .79:214,93 .87:218,88,-12 .95:215,93,8 1:215,93
@@ -28,7 +28,7 @@ au fur et à mesure|Verse l’eau et suis le niveau qui monte de trait en trait.
 petit à petit|Ajoute un tout petit galet au sommet de la pile.|stone:74 0:161,115|stone2:61 0:160,100|stone:47 0:160,86|stone2:33 0:160,75|stone:22 0:246,48 .44:177,48 .81:160,65 1:160,65|pinch:64 0:267,32 .43:198,32 .77:182,50 .99:256,34,0,1,0
 la plupart du temps|Pose des lunes dans six cases et un soleil dans la dernière.|week:256 0:160,79|moon:26 0:49,79,0,0,0 .12:49,79|moon:26 0:86,79,0,0,0 .20:86,79|moon:26 0:123,79,0,0,0 .28:123,79|moon:26 0:160,79,0,0,0 .39:160,79|moon:26 0:197,79,0,0,0 .50:197,79|moon:26 0:234,79,0,0,0 .62:234,79|☀️:26 0:271,79,0,0,0 .75:271,79
 dès maintenant|Appuie maintenant : l’aiguille démarre.|dial:88 0:163,83|needle:50 0:163,83,-44 .39:163,83,-44 .92:163,83,97 1:163,83,97|point:73 0:106,26,18 .35:132,34,14 .55:106,26,18 1:106,26,18
-difficile|Tourne la manivelle avec effort : la caisse monte un peu à chaque tour.|ramp2:165 0:179,85|📦:44 0:100,99,-20 .31:118,91,-20 .49:119,91,-20 .86:150,77,-20 1:151,77,-20|wheel:68 0:245,53 .90:245,53,275 1:245,53,284
+difficile|Tire deux fois sur la fermeture : malgré les ballons, elle avance un peu à chaque effort.|adjBag:176 0:155,85|🎈:42 0:175,59 .34:179,62 .74:195,62 1:204,64|🎈:46 0:219,61 .35:225,62 .75:232,66 1:238,70|adjZip:102 0:108,84 .34:122,84 .52:122,84 .92:143,84 1:148,84|pinch:55 0:140,69,-10 .34:164,73,-10 .52:162,71,-10 .92:198,71,-10 1:200,71,-10
 mais|Fais tourner le wagon sur la voie qui part de côté.|fork:245 0:160,84|🚋:52 0:57,99 .40:142,98 .78:218,55,-15 1:261,42,-15
 impossible|Approche l’éléphant du chas : il est trop gros pour passer.|needleEye:76 0:228,74,-11|🐘:85 0:66,83 .51:161,83 .62:147,82 .82:163,83 1:154,83|cross:39 0:268,40,0,.4,0 .62:268,40,0,.4,0 .91:268,40
 si|Suspends ton doigt au-dessus du bouton : rien ne se passe tant qu’il ne touche pas.|wheel:76 0:229,78|press:67 0:118,102|point:71 0:118,29,90 .50:118,49,90 .82:118,49,90 1:118,49,90
@@ -182,6 +182,7 @@ const wheel=ell(0,0,44,44,cream,ink,4)+ell(0,0,9,9,gold,ink,2)+Array.from({lengt
 const cone=p('M-26 -26 H26 L0 41 Z',gold,brown,2)+p('M-16 -16 L13 5 M-7 7 L8 -8 M-9 22 L8 6','none',brown,2);
 const ball=(f,shine)=>ell(0,0,45,44,f)+ell(-14,-16,15,10,shine);
 const svg={
+ adjBag:rect(-48,-3,96,34,'#8ca7c4',6,ink,2)+p('M-38 -5 L-33 -14 L-15 -22 H28 L45 -8','none',ink,3)+rect(-12,25,25,8,'#526278',4,ink,1),adjZip:p('M-46 -1 H37','none','#f0c45a',4)+rect(34,-6,12,15,'#ebaf49',2,brown,2),
  adjBtnOrange:ell(0,11,46,15,'#31424d')+ell(0,0,39,15,'#ef8a29',ink,3),adjBtnBlue:ell(0,11,46,15,'#31424d')+ell(0,0,39,15,'#4b9fe8',ink,3),
  adjBoulder:stone('#4f5963'),adjRibbon:rect(-50,-1.4,100,3,'#e44e43',1),adjBlock:rect(-45,-10,90,21,'#e6a54f',3,brown,2),adjBoost:rect(-45,-11,90,23,'#f2c260',3,brown,2),
  adjReach:ell(0,-14,11,11,'#f0bd94',ink,2)+p('M0 -2 V22 M0 22 L-12 44 M0 22 L11 44 M0 1 L22 -48 M0 1 L-15 18','none',teal,6),
