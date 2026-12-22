@@ -145,7 +145,7 @@ prudent|Avant de partir, ramène la sangle du casque sous le menton.|face:92 0:1
 curieux|Approche la loupe de la fleur pour voir ses détails.|flowerCue:87 0:196,77|lens:90 0:98,105,-8 .24:116,93,-9 .74:205,77,0,1.20 1:205,77,0,1.20
 généreux|Tends le carton : suis le trajet d’une paire de mains à l’autre.|palm:73 0:88,104,-8 .68:137,102,-6 1:82,103,-8|palmFlip:73 0:247,105,8 .68:181,105,8 1:244,101,7|📦:85 0:110,70 .68:159,70 1:223,69
 soulagé|Les clés réapparaissent ; la main rejoint la poitrine, puis les épaules retombent.|torsoCue:103 0:191,84 .62:191,84 1:191,95|keyCue:67 0:96,93,0,.6,0 .60:98,82,0,.86,1 1:101,75,-8,1,1|palm:58 0:269,99,-17 .66:217,91,-21 1:217,100,-21
-soudain|Sans prévenir, une rafale retourne le parapluie.|umbrella:103 0:153,78,-6 .48:153,78,-6 .55:171,79,97 .67:182,84,171 1:184,85,182|windBurst:106 0:64,78,0,1,0 .44:72,79,0,1,0 .53:94,78 .69:255,78,0,1,.7 1:279,82,0,1,0
+soudain|La place est vide. D’un coup, une pieuvre est là, sans prévenir.|suddenBench:181 0:170,111|suddenReader:77 0:100,79 .5:100,79 .502:95,74,-13 1:95,74,-13|suddenOctopus:113 0:216,68,0,1,0 .5:216,68,0,1,0 .502:216,68,0,1,1 1:216,68,0,1,1|suddenBefore:78 0:160,18,0,1,1 .5:160,18,0,1,1 .502:160,18,0,1,0|suddenAfter:78 0:160,18,0,1,0 .5:160,18,0,1,0 .502:160,18,0,1,1
 presque|Le ballon touche le bord du panier, mais il rebondit vers l’extérieur.|hoopCue:125 0:177,82|basketCue:41 0:78,65 .34:130,32 .61:160,66 .76:118,54 1:86,101
 ici|Pose le doigt sur un seul point de la carte : c’est exactement là.|mapCue:146 0:161,76|point:70 0:93,105,-28 .55:116,92,-11 .74:119,91,-13 1:115,95,-14|dot:21 0:149,83,0,.82,0 .53:150,83,0,.82,0 .67:150,83 1:150,83
 loin|Suis la silhouette : elle s’éloigne et devient de plus en plus petite.|roadCue:240 0:160,97|walk:74 0:155,128,0,.82 .46:159,100,0,.58 .82:160,69,0,.29 1:160,62,0,.22
@@ -182,6 +182,10 @@ const wheel=ell(0,0,44,44,cream,ink,4)+ell(0,0,9,9,gold,ink,2)+Array.from({lengt
 const cone=p('M-26 -26 H26 L0 41 Z',gold,brown,2)+p('M-16 -16 L13 5 M-7 7 L8 -8 M-9 22 L8 6','none',brown,2);
 const ball=(f,shine)=>ell(0,0,45,44,f)+ell(-14,-16,15,10,shine);
 const svg={
+ suddenBench:rect(-49,-13,98,8,'#ad7952',2)+rect(-49,-1,98,8,'#ad7952',2)+rect(-49,14,98,5,'#875d45',2)+p('M-41 17 V30 M41 17 V30 M-39 13 V-18 M40 13 V-18','none','#6a5448',3),
+ suddenReader:p('M-9 40 Q-9 20 -19 13 L-25 37 M8 39 V17 L-11 16','none','#3e536c',9)+p('M-18 11 L-11 -22 H9 Q18 -1 12 16 Z','#73a290',ink,2)+ell(0,-33,12,14,'#eac7a3',ink,2)+p('M-25 -4 L-5 -13 L-3 6 L39 0 L34 24 L-19 28 Z','#fcf9ef','#6f786f',2)+p('M1 13 L29 9 M1 18 L27 14','none','#9ba49d',1),
+ suddenOctopus:p('M-21 12 Q-30 20 -39 12 Q-55 15 -48 33 Q-39 42 -29 32 M-16 15 Q-18 43 -35 45 M-8 17 Q-7 39 -23 49 M-2 16 Q-1 41 6 49 M10 16 Q16 37 31 39 M17 14 Q25 28 47 20 M23 9 Q37 22 44 10','none','#cb4e69',8)+ell(0,-9,29,33,'#df7891','#ab4364',3)+ell(-10,-5,6,8,cream)+ell(10,-5,6,8,cream)+ell(-11,-4,2,4,ink)+ell(8,-4,2,4,ink)+p('M-4 11 Q0 15 7 11','none','#983951',2),
+ suddenBefore:rect(-54,-15,108,29,cream,6,teal)+text('Juste avant',15),suddenAfter:rect(-54,-15,108,29,cream,6,teal)+text('D’un coup',17),
  departSoon:rect(-57,-17,114,34,cream,7,teal)+text('Départ 8 h',15),arrivalEarly:rect(-57,-17,114,34,cream,7,teal)+text('Arrivée 7 h 15',13),arrivalLate:rect(-57,-17,114,34,cream,7,teal)+text('Arrivée 8 h 20',13),
  hourGlassBody:p('M-33 -42 H33 M-33 42 H33 M-27 -40 Q-27 -17 -3 -2 Q0 0 -3 2 Q-27 17 -27 40 M27 -40 Q27 -17 3 -2 Q0 0 3 2 Q27 17 27 40','none','#42748f',5),
  hourSandTop:p('M-36 -46 H36 Q28 -22 0 0 Q-28 -22 -36 -46Z','#edbd65','none')+ell(1,11,3,3,'#e6af56'),
