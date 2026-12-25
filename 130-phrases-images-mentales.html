@@ -60,9 +60,36 @@
  .reuse summary {min-height:44px}
 }
 
-.photo-learning h1 {margin-bottom:.28rem;font-size:clamp(1.55rem,4.3vw,2.25rem)}
-main#haut {padding-top:12px}
+/* Keep the large controls even when a phone requests a desktop-width layout. */
+:root {font-size:clamp(22px,3.85vw,36px);line-height:1.48;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main#haut {width:100%;max-width:1100px;padding:clamp(10px,2.1vw,24px) clamp(8px,2.7vw,26px) 1.3rem}
 .photo-learning:first-child {margin-top:0;border-top:0;padding-top:0}
+.photo-learning h1 {margin:.15rem 0 .38rem;font-size:clamp(30px,5.65vw,54px);line-height:1.12;font-weight:600}
+.learn-intro {font-size:1rem;color:#49423a;margin:.3rem 0 .64rem}
+.learn-select {margin-bottom:.6rem;gap:.3rem .52rem}
+.learn-select label {font-size:1rem;font-weight:750}
+.learn-select select {font-size:1rem;line-height:1.25;padding:.34em .55em;width:9.4em;min-width:0;min-height:clamp(57px,8.3vw,78px);max-width:100%;background:#fffdf9;border:2px solid #61594f;border-radius:10px;color:#272320}
+.learn-image {border-radius:12px}
+#learn-label {font-size:clamp(19px,3.35vw,33px);line-height:1.13;white-space:normal;overflow-wrap:anywhere;padding:.21em .39em;text-wrap:balance}
+.learn-clue {padding:.52rem .58rem;border-left-width:5px;margin-top:.42rem;color:#342211}
+.learn-clue p {font-size:1rem;line-height:1.41}
+.learn-clue .learn-clue-heading {font-size:1.05rem;margin-bottom:.24em}
+.learn-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.24rem .34rem}
+.learn-steps #learn-back {grid-row:2;grid-column:1}
+.learn-steps #learn-next {grid-row:2;grid-column:2}
+#learn-count {grid-row:1;grid-column:1/-1;font-size:.90rem;font-weight:650}
+.learn-steps button,.learn-words button {font-size:1rem;line-height:1.2;min-height:clamp(57px,8.3vw,78px);padding:.36em .46em;font-weight:720;white-space:normal;overflow-wrap:anywhere}
+.learn-steps button {padding:.38em .2em}
+.learn-words {gap:.22rem}
+.learn-words li {max-width:100%}
+.learn-words button {max-width:100%;border-radius:9px}
+.learn-words button span {font-size:.83em;opacity:.88}
+#apprendre-photos details {border:1px solid #a39a8c;border-radius:10px;margin:.45rem 0;background:#fffdf9}
+#apprendre-photos details summary {padding:.4rem .53rem;min-height:clamp(57px,8.3vw,78px);font-size:1.02rem;line-height:1.45;font-weight:750}
+#learn-exact,#learn-story {font-size:1rem;line-height:1.5;margin:.03rem .55rem .6rem}
+#learn-story {padding-left:1.2em}
+#learn-story li {margin:.2em 0 .43em}
+
 </style></head><body><main id="haut">
 <section class="sub photo-learning" id="apprendre-photos" aria-labelledby="learning-title">
   <h1 id="learning-title">Apprendre avec les photos annotées</h1>
