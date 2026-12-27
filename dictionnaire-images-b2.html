@@ -812,7 +812,8 @@ const hasPhoto=word=>photoKeys.has(photoLookup(word));
 const containsPhrase=word=>byWord.has(word)||hasPhoto(word);
 const longestPhrase=Math.max(4,...Array.from(photoKeys.keys()).map(word=>word.split(/\s+/u).length));
 const newPhotoWords=Object.keys(photoCards).filter(word=>!known.has(normal(word))&&!byWord.has(normal(word))&&!Object.hasOwn(films,normal(word)));
-get('total-cards').textContent=`${known.size+byWord.size+Object.keys(films).length+newPhotoWords.length} repères`;
+const staticFiches=document.querySelectorAll('#repertoire .browse-card').length-document.querySelectorAll('#categorie .browse-card,#niveau .browse-card').length;
+get('total-cards').textContent=`${staticFiches+known.size+byWord.size+Object.keys(films).length+newPhotoWords.length} repères`;
 
 function photoCard(word,heading=true,recall=false,compact=false,legacy=null){
  word=photoKeys.get(photoLookup(word));const [src,alt,why,examples,contrast,firstFrame,height=480,credit,kind]=photoCards[word];const a=node('article');if(heading)a.append(node('h3',recall||word));if(kind&&!recall)a.append(node('p',kind,'badge'));
