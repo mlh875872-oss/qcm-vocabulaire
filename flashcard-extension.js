@@ -1,6 +1,6 @@
 (() => {
   const s = document.createElement('script');
-  s.src = './entrainement-v2.js?v=20261228b';
+  s.src = './entrainement-v2.js?v=20261228c';
   s.async = false;
   document.head.appendChild(s);
 })();
