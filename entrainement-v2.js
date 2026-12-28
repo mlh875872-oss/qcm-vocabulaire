@@ -6,6 +6,18 @@
   const $ = id => document.getElementById(id);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
+  /* ---------- texte d'aide (la page garde l'ancien texte en dur) ---------- */
+  const HOW = [
+    "Tu choisis une plage, par exemple de 1 à 20 ou de 30 à 60.",
+    "Une situation s'affiche. Tu ressors la phrase exacte, à voix haute ou en l'écrivant.",
+    "La page corrige mot pour mot. Si tu bloques : indice, puis l'image, puis la phrase.",
+    "Une phrase ratée revient une seule fois, un peu plus loin dans le même tour, puis elle ne revient plus.",
+    "À la fin de ta plage, le tour s'arrête et ton score s'affiche. Rien ne repart tout seul : les compteurs (réussies, série, à revoir) repartent à zéro au tour suivant.",
+    "« Comprendre » ouvre la discussion : sens simple, autres exemples, arabe, questions."
+  ];
+  const howEl = document.querySelector('.how');
+  if (howEl) howEl.innerHTML = HOW.map(t => '<li>' + t + '</li>').join('');
+
   /* ---------- état du passage ---------- */
   let state = { queue: [], sitPos: {}, pass: 0, dirty: false, done: false, round: null, counters: null };
   let hadRoundCounters = false;
