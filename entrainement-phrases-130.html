@@ -513,6 +513,6 @@ buildPresets();
 cur=pick();lastN=cur.n;render();
 
 $('btnVoiceAgain').onclick=()=>{if(listening){try{if(rec)rec.stop();}catch(e){}return;}$('answer').value='';$('voiceStatus').textContent='';mic();};$('btnVoiceValidate').onclick=()=>{if(!$('btnVoiceValidate').disabled)verify();};$('btnType').addEventListener('click',()=>{$('voiceActions').classList.add('hidden');$('voiceStatus').textContent='';$('btnCheck').classList.remove('hidden');});
-const fcLoader=document.createElement('script');fcLoader.src='./flashcard-extension.js?v=20261228e';document.currentScript.after(fcLoader);</script>
+const fcLoader=document.createElement('script');fcLoader.src='./flashcard-extension.js?v=20261228h';document.currentScript.after(fcLoader);</script>
 </body>
 </html>
