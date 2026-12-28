@@ -7,7 +7,8 @@
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
   /* ---------- état du passage ---------- */
-  let state = { queue: [], sitPos: {}, pass: 0, dirty: false, done: false, round: null };
+  let state = { queue: [], sitPos: {}, pass: 0, dirty: false, done: false, round: null, counters: null };
+  let hadRoundCounters = false;
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
     if (raw && typeof raw === 'object') {
@@ -17,9 +18,31 @@
       if (raw.done) state.done = true;
       if (raw.round && typeof raw.round === 'object') state.round = raw.round;
       else if (state.queue.length) state.queue = [];
+      if (raw.counters && typeof raw.counters === 'object') { state.counters = raw.counters; hadRoundCounters = true; }
     }
   } catch (e) {}
-  const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify({ queue: state.queue, sitPos: state.sitPos, pass: state.pass, done: state.done, round: state.round })); } catch (e) {} };
+  const savedCounters = state.counters;
+  state.counters = {
+    successes: Math.max(0, Math.floor(Number(savedCounters && savedCounters.successes) || 0)),
+    streak: Math.max(0, Math.floor(Number(savedCounters && savedCounters.streak) || 0)),
+    review: Array.isArray(savedCounters && savedCounters.review)
+      ? Array.from(new Set(savedCounters.review.filter(n => Number.isInteger(n) && n >= 1 && n <= 130))) : []
+  };
+  /* Les anciennes valeurs cumulées restent dans leurs archives, mais ne doivent plus réapparaître dans les compteurs du tour. */
+  S.exact = hadRoundCounters ? state.counters.successes : 0;
+  S.streak = hadRoundCounters ? state.counters.streak : 0;
+  save();
+  const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify({ queue: state.queue, sitPos: state.sitPos, pass: state.pass, dirty: state.dirty, done: state.done, round: state.round, counters: state.counters })); } catch (e) {} };
+
+  const baseUpdateStats = window.updateStats;
+  if (typeof baseUpdateStats === 'function') {
+    window.updateStats = function () {
+      baseUpdateStats();
+      $('statScore').textContent = state.counters.successes;
+      $('statStreak').textContent = state.counters.streak;
+      $('statTodo').textContent = state.counters.review.length;
+    };
+  }
 
   if (state.done) { const c0 = document.getElementById('card'); if (c0) c0.classList.add('hidden'); }
 
@@ -41,7 +64,11 @@
     state.queue = shuffle(DATA.filter(p => inRange.has(p.n)).map(p => p.n)).map(n => ({ n: n, r: 0 }));
     state.done = false;
     state.round = { total: state.queue.length, res: {} };
+    state.counters = { successes: 0, streak: 0, review: [] };
+    S.exact = 0; S.streak = 0;
+    save();
     saveState();
+    if (typeof window.updateStats === 'function') window.updateStats();
   };
 
   window.pick = function () {
@@ -83,7 +110,14 @@
     const n = cur.n;
     if (curR === 0) { if (!R.res[n]) R.res[n] = perfect ? 'ok1' : 'ko1'; }
     else if (R.res[n] === 'ko1' && !R.resR[n]) { R.resR[n] = perfect ? 'okR' : 'koR'; }
+    if (perfect) { state.counters.successes++; state.counters.streak++; }
+    else { state.counters.streak = 0; }
+    if (curR === 0 && !perfect && !state.counters.review.includes(n)) state.counters.review.push(n);
+    if (curR === 1 && perfect) state.counters.review = state.counters.review.filter(id => id !== n);
+    S.exact = state.counters.successes; S.streak = state.counters.streak;
+    save();
     saveState();
+    if (typeof window.updateStats === 'function') window.updateStats();
   };
 
   const roundCounts = () => {
