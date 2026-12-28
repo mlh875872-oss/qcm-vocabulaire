@@ -198,6 +198,8 @@
 .done-line{font-size:19px;margin:0 0 12px}
 #doneScreen h2{font-size:27px;margin:0 0 8px}
 #btnRestart{min-height:66px;font-size:21px}
+#fcRestart{display:block;width:100%;min-height:62px;margin:16px 0 0;padding:12px;font-size:19px;font-weight:700;line-height:1.25;background:#123a6b;color:#fff;border:0;border-radius:12px}
+#fcRestart:active{background:#0d2b50}
 `;
   document.head.appendChild(style);
   document.querySelector('.sub').insertAdjacentHTML('afterend', `
@@ -214,6 +216,7 @@
   </button>
   <div class="fc-rate hidden" id="fcRate" role="group" aria-label="Auto-notation"><button type="button" id="fcKnow">Je savais</button><button type="button" id="fcReview">À revoir</button></div>
   <p class="fc-status" id="fcStatus" role="status" aria-live="polite"></p>
+  <button type="button" id="fcRestart">🔄 Recommencer un tour</button>
 </section>
 <section class="card hidden" id="doneScreen" aria-live="polite"></section>`);
 
@@ -227,6 +230,7 @@
   const drawFlash = () => {
     if (state.done) { renderDone(); return; }
     const p = pick();
+    if (state.done) { renderDone(); return; }
     cur = p;
     $('fcNumBadge').textContent = 'Phrase ' + p.n;
     $('fcPoolBadge').textContent = S.de + '–' + S.seuil;
@@ -295,6 +299,19 @@
   $('fcFlip').onclick = flip;
   $('fcKnow').onclick = () => rate(true);
   $('fcReview').onclick = () => rate(false);
+
+  /* Recommencer toujours accessible en flashcards : un appui demande confirmation, le second relance */
+  let fcArm = null;
+  const fcLabel = () => { const b = $('fcRestart'); if (b) b.textContent = '🔄 Recommencer un tour'; };
+  $('fcRestart').onclick = () => {
+    if (!fcArm) {
+      $('fcRestart').textContent = 'Appuie encore pour recommencer';
+      fcArm = setTimeout(() => { fcArm = null; fcLabel(); }, 5000);
+      return;
+    }
+    clearTimeout(fcArm); fcArm = null; fcLabel();
+    startRound();
+  };
 
   /* ---------- départ : on reprend le tour en cours, ou l'écran Terminé ---------- */
   if (state.done) {
