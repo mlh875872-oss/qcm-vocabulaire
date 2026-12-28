@@ -95,23 +95,19 @@ footer a{color:#123a6b}
 <button class="linkbtn" id="btnSettings">⚙️ Mon seuil et les réglages</button>
 
 <section class="card hidden" id="settings">
-  <h2>Mon seuil</h2>
-  <p class="hint">Tu ne pioches que dans les phrases que tu as déjà apprises. Quand tu avances, tu montes le seuil.</p>
-  <div class="seuil">
-    <button class="step" data-d="-5" aria-label="Moins">−</button>
-    <div class="seuilval"><span id="seuilNum">20</span><small>phrases apprises</small></div>
-    <button class="step" data-d="5" aria-label="Plus">+</button>
-  </div>
-  <input type="range" id="seuilRange" min="5" max="130" step="1" value="20">
-  <div class="presets" id="presets"></div>
-  <h2>Clé de discussion (facultatif)</h2>
-  <p class="hint">Sans clé, la page répond avec tout ce qui est déjà écrit pour chaque phrase. Avec une clé gratuite Google AI Studio, tu peux lui poser n'importe quelle question : elle répond en français simple, et en arabe si tu le demandes.</p>
-  <input type="password" id="gemKey" placeholder="Colle ta clé ici" autocomplete="off">
-  <div class="row"><button class="mini" id="btnSaveKey">Enregistrer</button><button class="mini ghost" id="btnDelKey">Effacer</button></div>
-  <p class="tiny" id="keyState"></p>
-  <h2>Comment ça marche</h2>
+  <h2>Ma plage de phrases</h2>
+<p class="hint">Choisis la première et la dernière phrase. Seules les phrases comprises entre ces deux nombres seront proposées.</p>
+<p class="tiny range-label">De</p>
+<div class="seuil"><button class="step" data-range="low" data-d="-5" aria-label="Baisser la borne basse">−</button><div class="seuilval"><span id="deNum">1</span><small>première phrase</small></div><button class="step" data-range="low" data-d="5" aria-label="Monter la borne basse">+</button></div>
+<input type="range" id="deRange" min="1" max="130" step="1" value="1" aria-label="Première phrase">
+<p class="tiny range-label">À</p>
+<div class="seuil"><button class="step" data-range="high" data-d="-5" aria-label="Baisser la borne haute">−</button><div class="seuilval"><span id="seuilNum">20</span><small>dernière phrase</small></div><button class="step" data-range="high" data-d="5" aria-label="Monter la borne haute">+</button></div>
+<input type="range" id="seuilRange" min="1" max="130" step="1" value="20" aria-label="Dernière phrase">
+<p class="tiny">Raccourcis : plages de 1 à N.</p>
+<div class="presets" id="presets"></div>
+<h2>Comment ça marche</h2>
   <ol class="how">
-    <li>Tu règles ton seuil : 20, 30, 50… selon ce que tu as appris.</li>
+    <li>Tu choisis une plage, par exemple de 1 à 20 ou de 30 à 60.</li>
     <li>Une situation s'affiche. Tu ressors la phrase exacte, à voix haute ou en l'écrivant.</li>
     <li>La page corrige mot pour mot. Si tu bloques : indice, puis l'image, puis la phrase.</li>
     <li>Les phrases ratées reviennent plus souvent. Le score et la série restent sur ton téléphone.</li>
@@ -129,7 +125,9 @@ footer a{color:#123a6b}
   </div>
   <div class="hidden" id="answerBox">
     <textarea id="answer" placeholder="Écris la phrase…" autocapitalize="sentences" spellcheck="false"></textarea>
-    <button id="btnCheck">Vérifier</button>
+    <p class="tiny" id="voiceStatus" role="status" aria-live="polite"></p>
+<div class="row2 hidden" id="voiceActions"><button class="mini secondary" type="button" id="btnVoiceAgain">🎤 Recommencer</button><button class="mini" type="button" id="btnVoiceValidate" disabled>Valider ma transcription</button></div>
+<button id="btnCheck">Vérifier</button>
   </div>
   <div class="row2" style="margin-bottom:10px">
     <button class="mini ghost" id="btnHint">💡 Indice</button>
@@ -162,10 +160,13 @@ footer a{color:#123a6b}
 <script>
 const DATA=JSON.parse(document.getElementById('donnees').textContent);
 const byN={};DATA.forEach(p=>byN[p.n]=p);
-const KEY='ent130-v1';
+try{localStorage.removeItem('ent130-v1');}catch(e){}
+const KEY='ent130-v1-safe';
 const $=id=>document.getElementById(id);
-let S={seuil:20,stats:{},streak:0,exact:0,tries:0,key:''};
-try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,raw);}catch(e){}
+let S={de:1,seuil:20,stats:{},streak:0,exact:0,tries:0};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw&&typeof raw==='object'){for(const field of ['de','seuil','stats','streak','exact','tries'])if(field in raw)S[field]=raw[field];}}catch(e){}
+S.de=Math.max(1,Math.min(130,Math.round(Number(S.de)||1)));
+S.seuil=Math.max(S.de,Math.min(130,Math.round(Number(S.seuil)||20)));
 S.stats=S.stats||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -197,7 +198,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 /* ---------- état de session ---------- */
 let cur=null,lastN=null,hintLevel=0,solved=false,shown=false;
 
-function pool(){return DATA.filter(p=>p.n<=S.seuil);}
+function pool(){return DATA.filter(p=>p.n>=S.de&&p.n<=S.seuil);}
 function weight(p){
   const st=S.stats[p.n]||{ok:0,ko:0};
   let w=1+2.2*st.ko-0.7*st.ok;
@@ -213,7 +214,7 @@ function pick(){
 }
 
 /* ---------- affichage ---------- */
-function render(){
+function render(scroll=true){
   const p=cur;
   $('numBadge').textContent='Phrase '+p.n;
   $('poolBadge').textContent='sur '+S.seuil;
@@ -231,19 +232,20 @@ function render(){
   $('btnHint').disabled=false;$('btnReveal').disabled=false;
   $('btnMic').textContent='🎤 Je réponds à voix haute';
   updateStats();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateStats(){
   $('statScore').textContent=S.exact;
   $('statStreak').textContent=S.streak;
   let todo=0;
-  DATA.forEach(p=>{if(p.n<=S.seuil){const st=S.stats[p.n];if(st&&st.ko>0&&st.last==='ko')todo++;}});
+  DATA.forEach(p=>{if(p.n>=S.de&&p.n<=S.seuil){const st=S.stats[p.n];if(st&&st.ko>0&&st.last==='ko')todo++;}});
   $('statTodo').textContent=todo;
+  $('deNum').textContent=S.de;
   $('seuilNum').textContent=S.seuil;
-  if(cur)$('poolBadge').textContent='sur '+S.seuil;
+  if(cur)$('poolBadge').textContent=S.de+'–'+S.seuil;
+  $('deRange').value=S.de;
   $('seuilRange').value=S.seuil;
-  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',Number(b.dataset.p)===S.seuil));
-  $('keyState').textContent=S.key?'Clé enregistrée sur ce téléphone.':'Pas de clé : les réponses viennent de ce qui est déjà écrit sur la page.';
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',S.de===1&&Number(b.dataset.p)===S.seuil));
 }
 
 /* ---------- indices ---------- */
@@ -322,21 +324,51 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){$('btnMic').textContent='🎤 (le micro n’est pas disponible ici : écris ta réponse)';}
 let rec=null,listening=false;
 function mic(){
-  if(!SR){$('btnType').click();return;}
-  if(listening){rec&&rec.stop();return;}
-  rec=new SR();rec.lang='fr-FR';rec.interimResults=false;rec.maxAlternatives=1;rec.continuous=false;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(window.isSecureContext!==true||!SR){
+    $('answerBox').classList.remove('hidden');$('actions').classList.remove('hidden');
+    $('voiceActions').classList.add('hidden');$('btnCheck').classList.remove('hidden');
+    $('voiceStatus').textContent='Ouvre cette page dans Chrome pour répondre à voix haute.';
+    $('answer').focus();return;
+  }
+  if(listening){try{if(rec)rec.stop();}catch(e){}return;}
+  $('answerBox').classList.remove('hidden');$('actions').classList.add('hidden');
+  $('btnCheck').classList.add('hidden');$('voiceActions').classList.remove('hidden');
+  $('answer').value='';$('btnVoiceAgain').disabled=true;$('btnVoiceValidate').disabled=true;
+  $('voiceStatus').textContent='Je t’écoute… parle en français.';
+  let voiceError=false;
+  try{rec=new SR();}catch(e){$('voiceStatus').textContent='Impossible de démarrer la réponse vocale. Réessaie ou écris ta réponse.';$('btnVoiceAgain').disabled=false;return;}
+  rec.lang='fr-FR';rec.interimResults=false;rec.maxAlternatives=1;rec.continuous=false;
   listening=true;$('btnMic').textContent='🎙️ Je t’écoute… parle maintenant';
   rec.onresult=e=>{
-    const t=e.results[0][0].transcript;
-    $('answerBox').classList.remove('hidden');
-    $('actions').classList.add('hidden');
-    $('answer').value=t;
+    const result=e.results&&e.results[0]&&e.results[0][0];
+    const transcript=result&&result.transcript?result.transcript.trim():'';
+    $('answer').value=transcript;
+    $('voiceStatus').textContent=transcript?'Transcription affichée. Relis-la, recommence ou valide.':'Je n’ai pas compris. Appuie sur Recommencer.';
+    $('btnVoiceAgain').disabled=false;$('btnVoiceValidate').disabled=!transcript;
     listening=false;$('btnMic').textContent='🎤 Je réponds à voix haute';
-    verify();
   };
-  rec.onerror=()=>{listening=false;$('btnMic').textContent='🎤 Je réponds à voix haute';$('answerBox').classList.remove('hidden');$('answer').focus();};
-  rec.onend=()=>{listening=false;$('btnMic').textContent='🎤 Je réponds à voix haute';};
-  try{rec.start();}catch(e){listening=false;}
+  rec.onerror=e=>{
+    voiceError=true;listening=false;
+    const err=e&&e.error;
+    if(err==='not-allowed'||err==='service-not-allowed'){
+      $('voiceStatus').textContent='Accès au micro refusé. Autorise le micro dans Chrome puis appuie sur Recommencer.';
+      $('actions').classList.remove('hidden');
+    }else if(err==='audio-capture')$('voiceStatus').textContent='Micro indisponible. Vérifie le micro puis appuie sur Recommencer.';
+    else if(err==='no-speech')$('voiceStatus').textContent='Je n’ai rien entendu. Appuie sur Recommencer et parle près du micro.';
+    else $('voiceStatus').textContent='La réponse vocale a échoué. Appuie sur Recommencer ou écris ta réponse.';
+    $('btnVoiceAgain').disabled=false;$('btnVoiceValidate').disabled=true;$('btnMic').textContent='🎤 Je réponds à voix haute';
+  };
+  rec.onend=()=>{
+    const wasListening=listening;listening=false;
+    $('btnVoiceAgain').disabled=false;$('btnMic').textContent='🎤 Je réponds à voix haute';
+    if(wasListening&&!$('answer').value.trim()&&!voiceError)$('voiceStatus').textContent='Je n’ai rien entendu. Appuie sur Recommencer et parle près du micro.';
+  };
+  try{rec.start();}catch(e){
+    listening=false;$('btnVoiceAgain').disabled=false;$('btnMic').textContent='🎤 Je réponds à voix haute';
+    $('voiceStatus').textContent='Impossible de démarrer le micro. Autorise le micro dans Chrome puis réessaie.';
+    $('actions').classList.remove('hidden');
+  }
 }
 
 /* ---------- comprendre / discuter ---------- */
@@ -346,7 +378,7 @@ function discussOpen(){
   $('discPhrase').textContent=p.t;
   $('discOut').innerHTML='';
   $('askInput').value='';
-  $('askNote').textContent=S.key?'Tu peux poser n’importe quelle question.':'Sans clé, je réponds avec ce qui est déjà écrit pour cette phrase. Les boutons ci-dessus couvrent l’essentiel.';
+  $('askNote').textContent='Les explications intégrées répondent aux questions fréquentes. Pour une question ouverte, copie le prompt et colle-le dans WhatsApp pour le poser à Instinct.';
   buildChips();
   $('discuss').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -416,54 +448,45 @@ function pushChat(q,a,rtl){
 }
 async function ask(){
   const q=$('askInput').value.trim();if(!q)return;
+  const phrase=cur.t;
   $('askInput').value='';
   pushChat(q,'…');
   const out=$('discOut');const last=out.lastChild;
-  if(S.key){
-    try{last.textContent=await gemini(q);}
-    catch(e){last.textContent='Je n’ai pas pu répondre ('+e.message+').';}
-    return;
-  }
   const r=localAnswer(q);
-  if(r){last.textContent=r.text;if(r.rtl){last.setAttribute('dir','rtl');last.setAttribute('lang','ar');}}
-  else{
-    last.textContent='Je n’ai pas cette réponse toute prête. Voici ce que je peux te dire de sûr : '+cur.easy+'\n\nUn exemple : « '+cur.ex[0]+' »\n\nPour une question précise, ajoute une clé de discussion dans ⚙️ : je répondrai librement.';
-  }
-}
-async function gemini(q){
-  const p=cur;
-  const ctx='Phrase à apprendre : « '+p.t+' »\nSens simple : '+p.easy+'\nSituation : '+p.sit+'\nExemples : '+p.ex.join(' | ')+'\nTraduction arabe : '+p.ar;
-  const body={
-    systemInstruction:{parts:[{text:"Tu es un professeur de français pour un adulte arabophone qui apprend des phrases utiles de niveau B2. Réponds en français simple, en 5 phrases maximum, sans théorie grammaticale longue. Donne un exemple court quand c'est utile. Si l'arabe aide, ajoute une courte traduction entre parenthèses. Ne parle jamais de toi comme d'une intelligence artificielle."}]},
-    contents:[{role:'user',parts:[{text:ctx+'\n\nQuestion de l’élève : '+q}]}],
-    generationConfig:{temperature:0.6,maxOutputTokens:600}
-  };
-  const models=[S.model,'gemini-2.5-flash','gemini-2.0-flash','gemini-flash-latest'].filter((x,i,a)=>x&&a.indexOf(x)===i);
-  let lastErr='le service n’a pas répondu';
-  for(const m of models){
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(S.key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(r.status===404){lastErr='ce modèle n’existe plus';continue;}
-    if(!r.ok){throw new Error(r.status===400||r.status===403?'la clé est refusée':'le service répond '+r.status);}
-    const j=await r.json();
-    const parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
-    const txt=parts.map(x=>x.text||'').join(' ').trim();
-    if(!txt)throw new Error('pas de réponse reçue');
-    S.model=m;save();
-    return txt;
-  }
-  throw new Error(lastErr);
+  if(r){last.textContent=r.text;if(r.rtl){last.setAttribute('dir','rtl');last.setAttribute('lang','ar');}return;}
+  last.textContent='Je n’ai pas trouvé cette réponse dans les explications intégrées. Pour demander à Instinct sur WhatsApp, copie ce prompt :';
+  const b=document.createElement('button');b.type='button';b.className='mini';b.textContent='Copier le prompt pour WhatsApp';
+  last.appendChild(document.createElement('br'));last.appendChild(b);
+  const prompt='Aide-moi à comprendre cette phrase en français simple.\nPhrase : « '+phrase+' »\nMa question : '+q+'\nDonne une explication concrète, avec un exemple si utile.';
+  b.addEventListener('click',async()=>{
+    let copied=false;
+    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);copied=true;}}catch(e){}
+    if(!copied){
+      let area=last.querySelector('textarea');
+      if(!area){area=document.createElement('textarea');area.readOnly=true;area.value=prompt;area.setAttribute('aria-label','Prompt à copier');area.style.width='100%';area.style.marginTop='8px';last.appendChild(area);}
+      area.focus();area.select();
+      try{copied=document.execCommand('copy');}catch(e){}
+    }
+    b.textContent=copied?'Prompt copié. Colle-le dans WhatsApp pour l’envoyer à Instinct.':'Copie le texte affiché puis colle-le dans WhatsApp.';
+  });
 }
 
+
 /* ---------- seuil & clé ---------- */
-function setSeuil(v){
-  S.seuil=Math.max(5,Math.min(130,Math.round(v)));save();
-  updateStats();
-  if(cur&&cur.n>S.seuil){cur=pick();lastN=cur.n;render();}
+function setRange(low,high,changed){
+  low=Math.max(1,Math.min(130,Math.round(Number(low)||1)));
+  high=Math.max(1,Math.min(130,Math.round(Number(high)||20)));
+  if(low>high){if(changed==='low')high=low;else low=high;}
+  const outside=cur&&(cur.n<low||cur.n>high);
+  S.de=low;S.seuil=high;
+  if(outside){cur=pick();lastN=cur.n;render(false);}else updateStats();
+  save();
 }
+function setSeuil(v){setRange(S.de,v,'high');}
 function buildPresets(){
   const vals=[10,20,30,50,80,100,130];
   $('presets').innerHTML='';
-  vals.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.dataset.p=v;b.onclick=()=>setSeuil(v);$('presets').appendChild(b);});
+  vals.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.dataset.p=v;b.setAttribute('aria-label','Plage de 1 à '+v);b.title='Plage de 1 à '+v;b.onclick=()=>setRange(1,v,'preset');$('presets').appendChild(b);});
 }
 
 /* ---------- événements ---------- */
@@ -479,14 +502,17 @@ $('btnNext').onclick=()=>{cur=pick();lastN=cur.n;render();};
 $('btnDiscuss').onclick=discussOpen;
 $('btnAsk').onclick=ask;
 $('askInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ask();}});
-document.querySelectorAll('.seuil .step').forEach(b=>{b.onclick=()=>setSeuil(S.seuil+Number(b.dataset.d));});
-$('seuilRange').addEventListener('input',e=>{setSeuil(Number(e.target.value));});
-$('btnSaveKey').onclick=()=>{S.key=$('gemKey').value.trim();save();$('gemKey').value='';updateStats();alert(S.key?'Clé enregistrée sur ce téléphone.':'Aucune clé enregistrée.');};
-$('btnDelKey').onclick=()=>{S.key='';save();updateStats();alert('Clé effacée.');};
+document.querySelectorAll('[data-range]').forEach(b=>{b.onclick=()=>{const side=b.dataset.range;const d=Number(b.dataset.d);if(side==='low')setRange(S.de+d,S.seuil,'low');else setRange(S.de,S.seuil+d,'high');};});
+$('deRange').addEventListener('input',e=>setRange(Number(e.target.value),S.seuil,'low'));
+$('seuilRange').addEventListener('input',e=>setRange(S.de,Number(e.target.value),'high'));
+
+
 
 /* ---------- départ ---------- */
 buildPresets();
 cur=pick();lastN=cur.n;render();
+
+$('btnVoiceAgain').onclick=()=>{if(listening){try{if(rec)rec.stop();}catch(e){}return;}$('answer').value='';$('voiceStatus').textContent='';mic();};$('btnVoiceValidate').onclick=()=>{if(!$('btnVoiceValidate').disabled)verify();};$('btnType').addEventListener('click',()=>{$('voiceActions').classList.add('hidden');$('voiceStatus').textContent='';$('btnCheck').classList.remove('hidden');});
 </script>
 </body>
 </html>
