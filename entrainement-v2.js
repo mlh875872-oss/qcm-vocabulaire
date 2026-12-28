@@ -128,7 +128,7 @@
     el.innerHTML = '<h2>Tour terminé ✅</h2>'
       + '<p class="done-score">' + score + '</p>'
       + detail
-      + '<p class="done-line">Plage ' + S.de + '–' + S.seuil + ' · tour n° ' + state.pass + '</p>'
+      + '<p class="done-line">Plage ' + S.de + '–' + S.seuil + '</p>'
       + '<button type="button" id="btnRestart">🔄 Recommencer un tour</button>'
       + '<p class="tiny">Rien ne recommence tout seul. Appuie sur le bouton : le nouveau tour reprend la même plage, dans un autre ordre et avec d’autres situations.</p>';
     el.classList.remove('hidden');
