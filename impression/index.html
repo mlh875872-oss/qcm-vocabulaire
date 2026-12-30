@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Imprimer un ou plusieurs lots du dictionnaire des images mentales, une feuille A4 par lot.">
+<title>Imprimer le dictionnaire des images mentales</title>
+<style>
+:root{
+  --encre:#2b2320;--gris:#6f6358;--accent:#155749;--filet:#ddd4c8;
+  --fiche-col:104px;--img-max-h:118px;--texte:13.5px;--mot:17px;--lbl:9.5px;--gap:3mm;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e8e2d8;color:var(--encre);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+
+/* barre */
+.barre{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#fffdf9;border-bottom:1px solid var(--filet)}
+.barre .retour{color:var(--accent);font-weight:650;text-decoration:none;font-size:15px;padding:8px 2px}
+.barre .espace{flex:1}
+.titre-barre{font-size:15px;letter-spacing:.02em;color:var(--accent)}
+
+/* choix des lots */
+.choix{width:min(100%,760px);margin:0 auto;padding:18px 14px 30px}
+.choix h1{margin:.2em 0 .35em;font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.1}
+.intro{margin:0 0 14px;color:var(--gris);font-size:16px;line-height:1.45}
+.etat{margin:0 0 12px;font-size:15px;color:var(--accent);font-weight:650}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.actions button{font:inherit;font-size:15px;font-weight:650;min-height:44px;padding:8px 14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:9px;cursor:pointer}
+.actions button:disabled{opacity:.45;cursor:not-allowed}
+.liste{display:flex;flex-direction:column;gap:6px}
+.ligne{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;background:#fff;border:1px solid var(--filet);border-radius:10px}
+.ligne input{width:24px;height:24px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+.ligne .txt{flex:1;min-width:0}
+.ligne .num{font-weight:700;font-size:16px;color:var(--encre);margin-right:8px;cursor:pointer}
+.ligne .nom{font-size:15px;color:var(--gris)}
+.ligne .meta{display:block;margin-top:2px;font-size:13.5px;color:var(--gris)}
+.ligne .voir{flex:0 0 auto;font-size:14px;font-weight:650;color:var(--accent);text-decoration:none;padding:6px 4px}
+.ligne input:checked ~ .txt .num{color:var(--accent)}
+.note{margin:14px 0 0;color:var(--gris);font-size:13.5px;line-height:1.45}
+.barre-prep,.barre-impression{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fffdf9;border-top:1px solid var(--filet)}
+.barre-prep{font-size:14.5px;font-weight:650;color:var(--accent)}
+.barre-impression{font-size:15px;color:var(--gris)}
+.barre-prep .prim,.barre-impression .prim{margin-left:auto;font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:8px 22px;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:10px;cursor:pointer}
+.barre-prep .prim:disabled{opacity:.45;cursor:not-allowed}
+.barre-impression .second{margin-left:auto;font:inherit;font-size:15px;font-weight:650;min-height:46px;padding:8px 14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:10px;cursor:pointer}
+
+/* feuille */
+.feuille{width:min(100%,210mm);margin:0 auto 40px;background:#fff;padding:10mm;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 30px rgba(0,0,0,.10)}
+.lot[hidden]{display:none}
+.lot + .lot{margin-top:8mm}
+.lot-tete{border-bottom:1.2pt solid var(--accent);padding-bottom:1.6mm;margin:0 0 3mm}
+.surtitre{margin:0 0 .8mm;font-size:calc(var(--lbl) * 1.02);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lot-tete h1{margin:0;display:flex;align-items:baseline;gap:3mm;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--mot) * 1.45);font-weight:700;line-height:1.1;color:var(--encre)}
+.lot-mots{margin-left:auto;font-family:system-ui,sans-serif;font-size:calc(var(--lbl)*1.15);font-weight:700;color:var(--gris);letter-spacing:.02em}
+.resume{margin:1.2mm 0 0;font-size:calc(var(--texte) * 1.02);line-height:1.35;color:var(--gris)}
+.groupe{display:flex;align-items:baseline;gap:2mm;margin:3.4mm 0 1.8mm;font-size:calc(var(--lbl) * 1.18);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);border-bottom:.4pt solid var(--filet);padding-bottom:1mm;break-after:avoid;page-break-after:avoid}
+.groupe:first-child{margin-top:2mm}
+.groupe-n{margin-left:auto;color:var(--gris);letter-spacing:0}
+.grille{column-count:1;column-gap:7mm;column-rule:.4pt solid var(--filet)}
+.groupe{column-span:all}
+.fiche{display:grid;grid-template-columns:var(--fiche-col) 1fr;gap:var(--gap);align-items:start;margin:0 0 2.6mm;padding:2.4mm 0 0;border-top:.4pt solid var(--filet);break-inside:avoid;page-break-inside:avoid}
+.groupe + .fiche{border-top:0;padding-top:0}
+.fiche .vis{min-width:0;line-height:0}
+.fiche img{display:block;width:auto;max-width:100%;height:auto;max-height:var(--img-max-h);border-radius:1.2mm;background:#f4f0e9}
+.fiche h4{margin:0 0 1.2mm;font-family:Georgia,"Times New Roman",serif;font-size:var(--mot);font-weight:700;line-height:1.12;color:var(--accent)}
+.blk{margin:0 0 1.1mm;font-size:var(--texte);line-height:1.33}
+.lbl{display:block;font-size:var(--lbl);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8d7e6f;margin-bottom:.2mm}
+.ex{margin:0 0 1.1mm;padding-left:3.4mm;font-size:var(--texte);line-height:1.3}
+.ex li{margin:0}
+.dist{color:#4c4038}
+@media screen and (min-width:820px){.grille{column-count:2}}
+
+/* impression : un lot = une feuille A4 */
+@page{size:A4;margin:10mm 10mm 11mm}
+@media print{
+  :root{--fiche-col:31mm;--img-max-h:32mm;--texte:6.9pt;--mot:10.6pt;--lbl:5.7pt;--gap:2.2mm}
+  html,body{background:#fff}
+  .no-print{display:none!important}
+  .feuille{width:auto;margin:0;padding:0;box-shadow:none;background:#fff}
+  .grille{column-count:2;column-gap:7mm;column-fill:balance}
+  .groupe{column-span:none;margin:2.6mm 0 1.4mm;font-size:6.4pt}
+  .lot + .lot{break-before:page;page-break-before:always;margin-top:0}
+  .lot-tete{break-after:avoid;page-break-after:avoid}
+  .lot-tete h1{font-size:15pt}
+  .resume{font-size:7.8pt}
+  .fiche{margin-bottom:1.8mm}
+  .lot.grand{--fiche-col:40mm;--img-max-h:42mm;--texte:7.6pt;--mot:11.4pt;--lbl:6.1pt}
+  .lot.grand .fiche{margin-bottom:2.6mm}
+  .lot.grand .grille{column-count:2}
+}
+@media screen and (max-width:520px){
+  .barre-impression span{display:none}
+  .barre{padding:8px 10px;gap:7px}
+  .barre button{font-size:14px;padding:7px 10px;min-height:42px}
+}
+</style>
+</head>
+<body>
+<nav class="barre no-print">
+  <strong class="titre-barre">Imprimer le dictionnaire</strong>
+  <span class="espace"></span>
+  <a class="retour" href="../dictionnaire-images-b2.html">Le dictionnaire</a>
+</nav>
+
+<main class="choix no-print" id="choix">
+  <h1>Imprimer des lots</h1>
+  <p class="intro">Coche un ou plusieurs lots, puis « Préparer ». Chaque lot tient sur une feuille A4, avec son image et tout le texte de la fiche.</p>
+  <p class="etat" id="etat">Chargement du dictionnaire…</p>
+  <div class="actions" id="actions" hidden>
+    <button type="button" data-sel="derniers">Les 5 derniers</button>
+    <button type="button" data-sel="tout">Tout</button>
+    <button type="button" data-sel="rien">Rien</button>
+  </div>
+  <div class="liste" id="liste"></div>
+  <p class="note" id="note" hidden>Conseil : dans la fenêtre d'impression, « Enregistrer en PDF » garde une copie. En recto-verso, deux lots tiennent sur une seule feuille. Pour beaucoup de lots d'un coup, prépare-les par paquets de dix.</p>
+</main>
+
+<div class="barre-prep no-print" id="barre-prep" hidden>
+  <span id="compte">Aucun lot choisi</span>
+  <button type="button" class="prim" id="btn-prep" disabled>Préparer</button>
+</div>
+<div class="barre-impression no-print" id="barre-impression" hidden>
+  <span>Prêt à imprimer</span>
+  <button type="button" class="second" id="btn-modif">Modifier</button>
+  <button type="button" class="prim" id="btn-print">Imprimer</button>
+</div>
+
+<main class="feuille" id="sortie" hidden></main>
+
+<script>
+(function(){
+  'use strict';
+  var SOURCE = '../dictionnaire-images-b2.html';
+  var LABELS = {'Le geste à imaginer':'Le geste','Deux exemples':'Exemples'};
+  var MODE_OVERRIDE = {19:'compact', 32:'compact'};
+  var lots = [];           // {n, theme, mots, mode, html, el}
+  var byNum = {};
+
+  var el = function(id){ return document.getElementById(id); };
+  var choix = el('choix'), liste = el('liste'), etat = el('etat'), actions = el('actions'),
+      note = el('note'), sortie = el('sortie'), barrePrep = el('barre-prep'),
+      barreImp = el('barre-impression'), compte = el('compte'),
+      btnPrep = el('btn-prep'), btnPrint = el('btn-print'), btnModif = el('btn-modif');
+
+  function clean(s){ return (s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); }
+  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function firstSentence(s, max){
+    s = clean(s);
+    var m = s.match(/^(.+?[.!?])(\s|$)/);
+    var t = m ? m[1] : s;
+    if(t.length > max){ t = t.slice(0, max).replace(/\s\S*$/, '').replace(/[,;:]$/, '') + '…'; }
+    return t;
+  }
+  function label(l){
+    l = clean(l).replace(/[:?]+$/,'').trim();
+    return LABELS[l] || l;
+  }
+  function modeFor(n, mots){
+    if(MODE_OVERRIDE[n]) return MODE_OVERRIDE[n];
+    return mots <= 5 ? 'grand' : 'compact';
+  }
+
+  function ficheHTML(card){
+    var img = card.querySelector('img');
+    var summ = card.querySelector('summary');
+    var word = summ && summ.querySelector('span') ? clean(summ.querySelector('span').textContent) : '';
+    var art = card.querySelector('article');
+    var out = ['<article class="fiche"><div class="vis"><img loading="lazy" decoding="async" alt="',
+               esc(img ? img.getAttribute('alt') : ''), '" src="', img ? img.getAttribute('src') : '', '"></div>',
+               '<div class="txt"><h4>', esc(word), '</h4>'];
+    if(art){
+      Array.prototype.forEach.call(art.children, function(ch){
+        var tag = ch.tagName.toLowerCase();
+        if(tag === 'div' || tag === 'button') return;
+        if(tag === 'ul'){
+          out.push('<ul class="ex">');
+          Array.prototype.forEach.call(ch.querySelectorAll('li'), function(li){
+            out.push('<li>' + esc(clean(li.textContent)) + '</li>');
+          });
+          out.push('</ul>');
+          return;
+        }
+        if(tag === 'p'){
+          var st = ch.querySelector('strong');
+          var lab = st ? clean(st.textContent) : '';
+          if(st) st.remove();
+          var txt = clean(ch.textContent);
+          if(!lab && !txt) return;
+          var cls = /distinguer/i.test(lab) ? 'blk dist' : 'blk';
+          out.push('<p class="' + cls + '">' + (lab ? '<span class="lbl">' + esc(label(lab)) + '</span>' : '') + esc(txt) + '</p>');
+        }
+      });
+    }
+    out.push('</div></article>');
+    return out.join('');
+  }
+
+  function lotHTML(sec, n, mots, mode){
+    var sub = sec.querySelector('p[class$="-sub"]');
+    var out = ['<header class="lot-tete"><p class="surtitre">Dictionnaire des images mentales</p>',
+               '<h1><span class="lot-num">Lot ', n, '</span><span class="lot-mots">', mots, ' mots</span></h1>'];
+    var s = sub ? firstSentence(sub.textContent, 150) : '';
+    if(s) out.push('<p class="resume">' + esc(s) + '</p>');
+    out.push('</header><div class="grille">');
+    Array.prototype.forEach.call(sec.querySelectorAll('.browse-group'), function(g){
+      var cards = g.querySelectorAll('.browse-card');
+      if(!cards.length) return;
+      var name = g.querySelector('.browse-group-name');
+      out.push('<h3 class="groupe">' + esc(name ? clean(name.textContent) : '') +
+               '<span class="groupe-n">' + cards.length + '</span></h3>');
+      Array.prototype.forEach.call(cards, function(c){ out.push(ficheHTML(c)); });
+    });
+    out.push('</div>');
+    return out.join('');
+  }
+
+  function construire(doc){
+    var secs = [];
+    var lot1 = doc.getElementById('nouveaux-reperes');
+    if(lot1) secs.push([1, lot1]);
+    Array.prototype.forEach.call(doc.querySelectorAll('[id^="nouveaux-reperes-lot-"]'), function(s){
+      var m = s.id.match(/lot-(\d+)$/);
+      if(m) secs.push([parseInt(m[1], 10), s]);
+    });
+    secs.sort(function(a, b){ return a[0] - b[0]; });
+
+    var rows = [];
+    secs.forEach(function(pair){
+      var n = pair[0], sec = pair[1];
+      var cards = sec.querySelectorAll('.browse-card');
+      if(!cards.length) return;
+      var mots = cards.length;
+      var themes = [];
+      Array.prototype.forEach.call(sec.querySelectorAll('.browse-group-name'), function(x){
+        var t = clean(x.textContent); if(t) themes.push(t);
+      });
+      var mode = modeFor(n, mots);
+      var html = lotHTML(sec, n, mots, mode);
+      lots.push({n:n, theme:themes.join(' · '), mots:mots, mode:mode, html:html, el:null});
+      byNum[n] = lots[lots.length - 1];
+      rows.push('<div class="ligne"><input type="checkbox" data-lot="' + n + '" id="c' + n + '">' +
+                '<span class="txt"><label class="num" for="c' + n + '">Lot ' + n + '</label>' +
+                '<span class="nom">' + esc(themes.join(' · ')) + '</span>' +
+                '<span class="meta">' + mots + ' mots</span></span>' +
+                '<a class="voir" href="#lots=' + n + '" data-lot="' + n + '">Voir</a></div>');
+    });
+    liste.innerHTML = rows.reverse().join('');
+    etat.hidden = true; actions.hidden = false; note.hidden = false; barrePrep.hidden = false;
+    brancher();
+    maj();
+  }
+
+  function cochees(){
+    return Array.prototype.slice.call(document.querySelectorAll('input[data-lot]'))
+      .filter(function(c){ return c.checked; })
+      .map(function(c){ return parseInt(c.dataset.lot, 10); });
+  }
+  function maj(){
+    var n = cochees().length;
+    compte.textContent = n ? (n + (n > 1 ? ' lots choisis' : ' lot choisi') + ' · ' + n + (n > 1 ? ' feuilles A4' : ' feuille A4')) : 'Aucun lot choisi';
+    btnPrep.disabled = n === 0;
+  }
+  function preparer(){
+    var sel = cochees();
+    if(!sel.length) return;
+    var wanted = {};
+    sel.forEach(function(n){ wanted[n] = true; });
+    lots.forEach(function(lot){
+      if(!wanted[lot.n]){ if(lot.el) lot.el.hidden = true; return; }
+      if(!lot.el){
+        var wrap = document.createElement('section');
+        wrap.className = 'lot ' + lot.mode;
+        wrap.id = 'lot-' + lot.n;
+        wrap.dataset.lot = lot.n;
+        wrap.innerHTML = lot.html;
+        lot.el = wrap;
+      }
+      if(lot.el.parentNode !== sortie) sortie.appendChild(lot.el);
+      lot.el.hidden = false;
+    });
+    choix.hidden = true; barrePrep.hidden = true; sortie.hidden = false; barreImp.hidden = false;
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  function modifier(){
+    sortie.hidden = true; barreImp.hidden = true; choix.hidden = false; barrePrep.hidden = false;
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  function brancher(){
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-lot]'), function(c){
+      c.addEventListener('change', maj);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.actions [data-sel]'), function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(document.querySelectorAll('input[data-lot]'), function(c){
+          if(b.dataset.sel === 'tout') c.checked = true;
+          else if(b.dataset.sel === 'rien') c.checked = false;
+          else if(b.dataset.sel === 'derniers') c.checked = parseInt(c.dataset.lot, 10) >= 35;
+        });
+        maj();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.ligne .voir'), function(a){
+      a.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        Array.prototype.forEach.call(document.querySelectorAll('input[data-lot]'), function(c){
+          c.checked = c.dataset.lot === a.dataset.lot;
+        });
+        maj(); preparer();
+      });
+    });
+  }
+
+  btnPrep.addEventListener('click', preparer);
+  btnModif.addEventListener('click', modifier);
+  btnPrint.addEventListener('click', function(){ window.print(); });
+
+  fetch(SOURCE, {cache:'force-cache'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function(txt){
+      var doc = new DOMParser().parseFromString(txt, 'text/html');
+      construire(doc);
+      var m = (location.hash || '').match(/lots=([0-9,]+)/);
+      if(m){
+        var voulus = m[1].split(',');
+        Array.prototype.forEach.call(document.querySelectorAll('input[data-lot]'), function(c){
+          c.checked = voulus.indexOf(c.dataset.lot) >= 0;
+        });
+        maj(); preparer();
+      }
+    })
+    .catch(function(){
+      etat.textContent = 'Le dictionnaire n\u2019a pas pu être chargé. Vérifie ta connexion, puis recharge la page.';
+    });
+})();
+</script>
+</body>
+</html>
