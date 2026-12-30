@@ -96,7 +96,9 @@ globalThis.b2CausesSuites=[
     '.impr-lot{margin:.5rem 0 .2rem}',
     '.impr-lot a{display:inline-flex;align-items:center;min-height:40px;padding:.35rem .85rem;',
     'border:1px solid var(--accent,#155449);border-radius:999px;color:var(--accent,#155449);',
-    'text-decoration:none;font-weight:600;font-size:.9rem;background:#f6fbf9}'
+    'text-decoration:none;font-weight:600;font-size:.9rem;background:#f6fbf9}',
+    '@media (max-width:430px){.sm-print a{flex-direction:column;align-items:flex-start;gap:.15rem}',
+    '.sm-print a span{max-width:100%;text-align:left}}'
   ].join('');
 
   const ajouter = () => {
