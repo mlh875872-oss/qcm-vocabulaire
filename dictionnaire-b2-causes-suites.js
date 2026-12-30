@@ -84,3 +84,56 @@ globalThis.b2CausesSuites=[
   ]
  ]
 ];
+
+/* ---- Lien « Imprimer » dans le sommaire et sur chaque lot (pages impression/) ---- */
+(() => {
+  const CSS = [
+    '.sm-print{margin:.3rem 0 .9rem}',
+    '.sm-print a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:56px;',
+    'padding:.7rem 1rem;border-radius:14px;background:var(--accent,#155449);color:#fff;text-decoration:none;',
+    'font-weight:700;font-size:1.05rem;line-height:1.2}',
+    '.sm-print a span{font-weight:500;font-size:.85rem;opacity:.92;text-align:right;max-width:60%}',
+    '.impr-lot{margin:.5rem 0 .2rem}',
+    '.impr-lot a{display:inline-flex;align-items:center;min-height:40px;padding:.35rem .85rem;',
+    'border:1px solid var(--accent,#155449);border-radius:999px;color:var(--accent,#155449);',
+    'text-decoration:none;font-weight:600;font-size:.9rem;background:#f6fbf9}'
+  ].join('');
+
+  const ajouter = () => {
+    try {
+      if (!document.getElementById('liens-impression-style')) {
+        const st = document.createElement('style');
+        st.id = 'liens-impression-style';
+        st.textContent = CSS;
+        document.head.appendChild(st);
+      }
+      const som = document.getElementById('sommaire-categories');
+      if (som && !som.querySelector('.sm-print')) {
+        const p = document.createElement('p');
+        p.className = 'sm-print';
+        p.innerHTML = '<a href="./impression/">Imprimer un lot' +
+          '<span>Choisis les lots, une feuille A4 par lot</span></a>';
+        const sub = som.querySelector('.sm-sub');
+        if (sub) { sub.after(p); } else { som.prepend(p); }
+      }
+      document.querySelectorAll('h3[id^="nouveaux-titre"]').forEach((h) => {
+        const suivant = h.nextElementSibling;
+        if (suivant && suivant.classList.contains('impr-lot')) return;
+        const m = h.textContent.match(/Lot\s+(\d+)/);
+        if (!m) return;
+        const p = document.createElement('p');
+        p.className = 'impr-lot';
+        p.innerHTML = '<a href="./impression/#lots=' + m[1] + '">Imprimer le lot ' + m[1] + '</a>';
+        h.after(p);
+      });
+    } catch (e) {
+      /* le dictionnaire doit rester utilisable même si ce lien échoue */
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ajouter);
+  } else {
+    ajouter();
+  }
+})();
